@@ -392,7 +392,7 @@
   /* Мәзір белгішелері: Tabler Icons (MIT лицензиясы), мәтін түсімен боялады */
   .nav-ico { width: 22px; height: 22px; flex: none; display: block; }
   @media (max-width: 700px) {
-    .page-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .page-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     .page-nav a { flex-direction: column; justify-content: center; text-align: center; gap: 4px; font-size: 12.5px; letter-spacing: -0.01em; padding: 9px 2px; border-radius: 16px; }
   }
   .page[hidden] { display: none; }
@@ -403,6 +403,7 @@
   .scene { display: block; width: 100%; height: auto; }
   .scene-box.river { background: #d7ecc4; }
   .scene-box.city { background: #f4f8fb; }
+  .scene-box.lake { background: #dff1fb; }
   .ep-person { transition: fill .35s ease; }
   .hosp-wall { transition: stroke .3s, fill .3s; }
   .hosp-alarm .hosp-wall { stroke: #e30613; animation: hospBlink 1.1s ease-in-out infinite; }
@@ -457,6 +458,7 @@
 
 <nav class="wrap page-nav" aria-label="Табиғи процестер">
   <a href="#water" data-page="water"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">  <path d="M7.502 19.423c2.602 2.105 6.395 2.105 8.996 0c2.602 -2.105 3.262 -5.708 1.566 -8.546l-4.89 -7.26c-.42 -.625 -1.287 -.803 -1.936 -.397a1.376 1.376 0 0 0 -.41 .397l-4.893 7.26c-1.695 2.838 -1.035 6.441 1.567 8.546" /></svg>Су балансы</a>
+  <a href="#lake" data-page="lake"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">  <path d="M3 7c3 -2 6 -2 9 0s6 2 9 0" /><path d="M3 17c3 -2 6 -2 9 0s6 2 9 0" /><path d="M3 12c3 -2 6 -2 9 0s6 2 9 0" /></svg>Көл көлемі</a>
   <a href="#pollution" data-page="pollution"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">  <path d="M3 21h18" /><path d="M5 21v-12l5 4v-4l5 4h4" /><path d="M19 21v-8l-1.436 -9.574a.5 .5 0 0 0 -.495 -.426h-1.145a.5 .5 0 0 0 -.494 .418l-1.43 8.582" /><path d="M9 17h1" /><path d="M14 17h1" /></svg>Ластағыштардың таралуы</a>
   <a href="#epidemic" data-page="epidemic"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">  <path d="M7 12a5 5 0 1 0 10 0a5 5 0 1 0 -10 0" /><path d="M12 7v-4" /><path d="M11 3h2" /><path d="M15.536 8.464l2.828 -2.828" /><path d="M17.657 4.929l1.414 1.414" /><path d="M17 12h4" /><path d="M21 11v2" /><path d="M15.535 15.536l2.829 2.828" /><path d="M19.071 17.657l-1.414 1.414" /><path d="M12 17v4" /><path d="M13 21h-2" /><path d="M8.465 15.536l-2.829 2.828" /><path d="M6.343 19.071l-1.413 -1.414" /><path d="M7 12h-4" /><path d="M3 13v-2" /><path d="M8.464 8.464l-2.828 -2.828" /><path d="M4.929 6.343l1.414 -1.413" /></svg>Эпидемия динамикасы</a>
 </nav>
@@ -661,6 +663,13 @@
             <li><span class="tex">Q_{\text{шығ}}</span> — бөгет арқылы шығарылатын су, м³/с;</li>
             <li><span class="tex">\varepsilon V</span> — буланудан болатын шығын.</li>
           </ul>
+          <p>Ағындар тұрақты болса (ε = 0, қар еруі жоқ), шешімі:</p>
+          <div class="formula"><span class="tex" data-display="1">V(t) = V_0 + (Q_{	ext{кір}} - Q_{	ext{шығ}}),t</span></div>
+          <ul>
+            <li><span class="tex">Q_{	ext{кір}} &gt; Q_{	ext{шығ}}</span>: көлем өседі — су тасқыны қаупі артады;</li>
+            <li><span class="tex">Q_{	ext{кір}} &lt; Q_{	ext{шығ}}</span>: көлем азаяды — ауыз су жетіспеушілігі қаупі туады;</li>
+            <li><span class="tex">Q_{	ext{кір}} = Q_{	ext{шығ}}</span>: көлем өзгермейді — тұрақтылық шарты.</li>
+          </ul>
           <p>Бірліктерді түрлендіру:</p>
           <div class="formula"><span class="tex" data-display="1">1\ \text{м}^3/\text{с} = 0{,}0864\ \text{млн м}^3/\text{тәулік}</span></div>
         </div>
@@ -694,6 +703,7 @@
   </div>
   </section>
 
+  <section class="page" id="page-lake" data-page="lake" hidden></section>
   <section class="page" id="page-pollution" data-page="pollution" hidden></section>
   <section class="page" id="page-epidemic" data-page="epidemic" hidden></section>
 
@@ -703,7 +713,7 @@
       <div>
         <h2 id="whyTitle">Неге Epsilon?</h2>
         <p>ε (эпсилон) — математикада кіші параметрді белгілейтін әріп. Табиғаттағы көптеген процестерде негізгі әсерлермен қатар әлсіз әсерлер де болады, мысалы, булану.</p>
-        <p>Epsilon осындай әлсіз әсерлерді кіші параметр арқылы ескеріп, болжамды дәлірек етеді. Платформа су тасқыны мен құрғақшылық, өзен ластануы және індет қаупін алдын ала анықтауға көмектеседі.</p>
+        <p>Epsilon осындай әлсіз әсерлерді кіші параметр арқылы ескеріп, болжамды дәлірек етеді. Платформа су тасқыны мен құрғақшылық, көлдердің тартылуы, өзен ластануы және індет қаупін алдын ала анықтауға көмектеседі.</p>
       </div>
     </section>
   </div>
@@ -1416,7 +1426,7 @@
 </script>
 <script>
 /* =====================================================================
-   Epsilon: «Ластағыштардың таралуы» және «Эпидемия динамикасы» беттері.
+   Epsilon: «Көл көлемі», «Ластағыштардың таралуы» және «Эпидемия динамикасы» беттері.
    Әр бет бірдей құрылымда: анимация + ғалым фигурасы, уақыт жүгірткісі,
    бастапқы деректер, қауіп деңгейі, дайын сценарийлер, график, формулалар.
    ===================================================================== */
@@ -1544,6 +1554,7 @@
           '<div class="chart-wrap"><canvas aria-label="' + c.chartTitle + '"></canvas></div>' +
           '<div class="eps-effect">—</div>' +
         '</section>' +
+        (c.extraHTML || '') +
         '<section class="card">' +
           '<h2>Модель қалай жұмыс істейді?</h2>' +
           '<p class="sub">' + c.modelSub + '</p>' +
@@ -1685,6 +1696,7 @@
       setRangeFill(slider);
       tLabel.textContent = fmt(t, 1);
       if (chart) chart.update("none");
+      if (c.onTime) c.onTime(st, page);
     }
     function startPlay() {
       if (st.t >= st.T - 1e-6) setT(0);
@@ -1825,8 +1837,14 @@
         chart.options.scales.x.min = xr[0];
         chart.options.scales.x.max = xr[1];
         chart.options.scales.x.ticks.stepSize = niceStep((xr[1] - xr[0]) / 6);
+        if (c.chart.yRange) {
+          var yr = c.chart.yRange(st.full, st.zero, p);
+          chart.options.scales.y.min = yr[0];
+          chart.options.scales.y.max = yr[1];
+        }
         chart.update();
       }
+      if (c.onUpdate) c.onUpdate(st, page);
       scene.dirty = true;
       setT(st.t);
     }
@@ -1869,6 +1887,7 @@
     }
 
     renderTex(root);
+    if (c.onInit) c.onInit(page);
     var sc0 = c.scenarios[0];
     setValues(sc0.vals);
     scRoot.querySelector(".scenario").classList.add("active");
@@ -1877,48 +1896,84 @@
     return page;
   }
 
+
   /* =========================================================
-     2. Ластағыштардың таралуы
-        ∂C/∂t + u·∂C/∂x = D·∂²C/∂x² − k·C,  ε = D/(u·X)
+     2. Ластағыштардың таралуы (слайд: 3, 12, 13)
+        ∂C/∂t = D·∂²C/∂x² − v·∂C/∂x − λC
+        Сандық шешім: ақырлы айырымдар әдісі (dx = 1 км) + уақыт бойынша 4-ші ретті Рунге–Кутта
      ========================================================= */
-  function erf(x) {   // Абрамовиц–Стиган 7.1.26, қателігі < 1,5·10⁻⁷
-    var s = x < 0 ? -1 : 1;
-    x = Math.abs(x);
-    var t = 1 / (1 + 0.3275911 * x);
-    var y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x);
-    return s * y;
-  }
-  function polDerived(p) {
-    return {
-      U: p.u * 3.6,              // м/с → км/сағ
-      Dk: p.D * 0.0036,          // м²/с → км²/сағ
-      kh: p.k / 24,              // 1/тәулік → 1/сағ
-      l: p.l,                    // км
-      C0: p.m * 1000 / (p.A * p.l)   // т / (м² · км) → мг/л
-    };
-  }
-  // C(x, t): x — кәсіпорыннан қашықтық (км), t — сағат
-  function polConc(P, x, t, useEps) {
-    var decay = Math.exp(-P.kh * t);
-    var a = x - P.U * t;
-    if (!useEps || P.Dk <= 0 || t <= 0) return (Math.abs(a) < P.l / 2 ? P.C0 : 0) * decay;
-    var s = Math.sqrt(4 * P.Dk * t);
-    return P.C0 / 2 * decay * (erf((a + P.l / 2) / s) - erf((a - P.l / 2) / s));
-  }
+  var POL_XS = 15;          // төгінді дағының орталығы, км (слайдтағы үлгі)
+  var POL_DX = 1;           // кеңістік қадамы, км
+  var POL_PROFILE_T = [0, 10, 20, 40];   // слайдтағы профильдер, сағ
+  var POL_PROFILE_COL = ["#10243a", "#1a8fc4", "#f0b400", "#f26b4f"];
+
   function polHorizon(p) {
-    var U = p.u * 3.6;
-    var T = (p.X + p.l) / U * 1.6 + 2;
+    var T = (p.X - POL_XS) / p.v * 1.6 + 10;
     T = T <= 60 ? Math.ceil(T / 6) * 6 : T <= 120 ? Math.ceil(T / 12) * 12 : Math.ceil(T / 24) * 24;
-    return clamp(T, 6, 240);
+    return clamp(T, 12, 480);
   }
+  function polInit(p, x) { return Math.abs(x - POL_XS) <= p.l / 2 + 1e-9 ? p.C0 : 0; }
+
+  // useEps = true — толық модель (D > 0), сандық шешім;
+  // useEps = false — нөлінші жуықтау (ε = 0, D = 0): C⁽⁰⁾(x,t) = C(x − vt, 0)·e^(−λt)
   function polSimulate(p, useEps) {
-    var P = polDerived(p), T = polHorizon(p), n = 1200, ts = [], ys = [];
-    for (var i = 0; i <= n; i++) {
-      var t = T * i / n;
-      ts.push(t);
-      ys.push(polConc(P, p.X, t, useEps));
+    var T = polHorizon(p), L = Math.max(100, p.X + 40), n = Math.round(L / POL_DX) + 1;
+    var xs = [];
+    for (var i = 0; i < n; i++) xs.push(i * POL_DX);
+    var NS = 300, snapT = [], snaps = [], ts = [], ys = [];
+    var NY = 1200;
+    if (!useEps) {
+      for (var s = 0; s <= NS; s++) {
+        var tt = T * s / NS, prof = new Float32Array(n), dec = Math.exp(-p.lam * tt);
+        for (var j = 0; j < n; j++) prof[j] = polInit(p, xs[j] - p.v * tt) * dec;
+        snapT.push(tt); snaps.push(prof);
+      }
+      for (var m = 0; m <= NY; m++) {
+        var t2 = T * m / NY;
+        ts.push(t2); ys.push(polInit(p, p.X - p.v * t2) * Math.exp(-p.lam * t2));
+      }
+      return { t: ts, y: ys, T: T, x: xs, snapT: snapT, snaps: snaps, L: L, eps: p.D / (p.v * (p.X - POL_XS)), exact: true };
     }
-    return { t: ts, y: ys, T: T, P: P, useEps: useEps, eps: p.D / (p.u * p.X * 1000) };
+    var C = new Float64Array(n), k1 = new Float64Array(n), k2 = new Float64Array(n), k3 = new Float64Array(n), k4 = new Float64Array(n), tmp = new Float64Array(n);
+    for (i = 0; i < n; i++) C[i] = polInit(p, xs[i]);
+    var dx2 = POL_DX * POL_DX;
+    function rhs(u, o) {
+      o[0] = 0;   // жоғарғы шекара: таза су келеді
+      for (var i = 1; i < n; i++) {
+        var right = i < n - 1 ? u[i + 1] : u[i];   // төменгі шекара: ∂C/∂x = 0
+        o[i] = p.D * (right - 2 * u[i] + u[i - 1]) / dx2 - p.v * (u[i] - u[i - 1]) / POL_DX - p.lam * u[i];
+      }
+    }
+    var dtMax = Math.min(0.05, 2 / (4 * p.D / dx2 + 2 * p.v / POL_DX + p.lam + 1e-9));
+    var steps = Math.ceil(T / dtMax), h = T / steps;
+    var ia = Math.min(Math.floor(p.X / POL_DX), n - 2), fa = p.X / POL_DX - ia;
+    var nextSnap = 0, nextY = 0;
+    for (var st2 = 0; st2 <= steps; st2++) {
+      var t = st2 * h;
+      while (nextSnap <= NS && T * nextSnap / NS <= t + h / 2) { snapT.push(T * nextSnap / NS); snaps.push(Float32Array.from(C)); nextSnap++; }
+      while (nextY <= NY && T * nextY / NY <= t + h / 2) { ts.push(T * nextY / NY); ys.push(C[ia] * (1 - fa) + C[ia + 1] * fa); nextY++; }
+      if (st2 === steps) break;
+      rhs(C, k1);
+      for (i = 0; i < n; i++) tmp[i] = C[i] + h / 2 * k1[i];
+      rhs(tmp, k2);
+      for (i = 0; i < n; i++) tmp[i] = C[i] + h / 2 * k2[i];
+      rhs(tmp, k3);
+      for (i = 0; i < n; i++) tmp[i] = C[i] + h * k3[i];
+      rhs(tmp, k4);
+      for (i = 0; i < n; i++) { C[i] += h / 6 * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]); if (C[i] < 0) C[i] = 0; }
+    }
+    return { t: ts, y: ys, T: T, x: xs, snapT: snapT, snaps: snaps, L: L, eps: p.D / (p.v * (p.X - POL_XS)), h: h };
+  }
+  // Кез келген (x, t) нүктесіндегі концентрация: сақталған профильдер арасындағы интерполяция
+  function polAt(sim, x, t) {
+    var NS = sim.snaps.length - 1;
+    var u = clamp(t / sim.T * NS, 0, NS), a = Math.min(Math.floor(u), NS - 1), fu = u - a;
+    var xi = x / POL_DX;
+    if (xi < 0 || xi > sim.x.length - 1) return 0;
+    var b = Math.min(Math.floor(xi), sim.x.length - 2), fx = xi - b;
+    var A = sim.snaps[a], B = sim.snaps[a + 1];
+    var ca = A[b] * (1 - fx) + A[b + 1] * fx, cb = B[b] * (1 - fx) + B[b + 1] * fx;
+    return ca * (1 - fu) + cb * fu;
   }
   function polAnalyze(full, zero, p) {
     var pk = peakOf(full.t, full.y), pz = peakOf(zero.t, zero.y);
@@ -1935,27 +1990,27 @@
       r.text = "Су алатын жерде концентрация ШРК-дан әлдеқайда төмен: шыңы ШРК-ның " + fmt(ratio * 100, 0) + " %-ы ғана.";
     }
     r.note = pk.t >= full.T - 1e-6 ? "Ескерту: шың әлі алда — ластану су алатын жерге " + fmt(full.T, 0) + " сағаттан кейін жетуі мүмкін." : null;
-    r.stats = [fmt(pk.v, pk.v < 10 ? 2 : 1), fmt(pk.t, 1), fmtSci(full.eps)];
-    r.eps = "Кіші параметрдің әсері: дисперсия ескерілмесе (ε = 0), шыңы " + fmt(pz.v, 2) + " мг/л болар еді; толық модельде — " +
-      fmt(pk.v, 2) + " мг/л. Кіші ε дақтың шеттерін жайып, шыңды " + fmt(pz.v > 0 ? pz.v / Math.max(pk.v, 1e-9) : 0, 1) + " есе төмендетеді.";
+    r.stats = [fmt(pk.v, pk.v < 10 ? 2 : 1), fmt(pk.t, 1), fmt(full.eps, full.eps < 0.1 ? 3 : 2)];
+    r.eps = "Кіші параметрдің әсері: диффузия ескерілмесе (ε = 0), дақ пішінін сақтап жылжиды да, шыңы " + fmt(pz.v, 2) +
+      " болар еді; толық модельде — " + fmt(pk.v, 2) + ". Кіші ε дақты жайып, шыңды " +
+      fmt(pz.v > 0 ? pz.v / Math.max(pk.v, 1e-9) : 0, 1) + " есе төмендетеді.";
     return r;
   }
 
   var POL_FIELDS = [
-    { key: "m",   name: "Төгілген зат массасы",       sym: "m",   unit: "т",    min: 0.1, max: 50,  step: 0.1,  def: 5,   hint: "Өзенге бір мезетте түскен ластағыш зат (мысалы, мұнай өнімдері)" },
-    { key: "A",   name: "Өзен арнасының қимасы",      sym: "A",   unit: "м²",   min: 20,  max: 2000, step: 10,  def: 200, hint: "Өзеннің көлденең қимасының ауданы: ені × орташа тереңдігі" },
-    { key: "u",   name: "Ағыс жылдамдығы",            sym: "u",   unit: "м/с",  min: 0.1, max: 3,   step: 0.05, def: 0.8, hint: "Өзен суының орташа жылдамдығы" },
-    { key: "D",   name: "Бойлық дисперсия",            sym: "D",   unit: "м²/с", min: 0,   max: 200, step: 1,    def: 30,  hint: "Ластағыштың ағыс бойымен жайылуы — кіші параметр ε осыдан шығады" },
-    { key: "k",   name: "Ыдырау жылдамдығы",           sym: "k",   unit: "1/тәул", min: 0, max: 2,   step: 0.05, def: 0.2, hint: "Заттың табиғи ыдырауы мен булануы" },
-    { key: "X",   name: "Су алатын жерге дейін",       sym: "X",   unit: "км",   min: 1,   max: 150, step: 1,    def: 40,  hint: "Кәсіпорыннан ауыз су алатын орынға дейінгі қашықтық" },
-    { key: "l",   name: "Бастапқы дақ ұзындығы",       sym: "ℓ₀",  unit: "км",   min: 0.1, max: 5,   step: 0.1,  def: 1,   hint: "Төгінді алғашында өзен бойымен қанша жерге жайылды" },
-    { key: "pdk", name: "Шекті рұқсат етілген концентрация", sym: "ШРК", unit: "мг/л", min: 0.01, max: 5, step: 0.01, def: 0.3, hint: "Мұнай өнімдері үшін ауыз суда 0,3 мг/л" }
+    { key: "C0",  name: "Бастапқы концентрация",        sym: "C₀", unit: "мг/л",     min: 1,   max: 300, step: 1,     def: 78,   hint: "Төгінді дағының ішіндегі ластағыш концентрациясы" },
+    { key: "l",   name: "Дақтың бастапқы ұзындығы",     sym: "ℓ₀", unit: "км",       min: 1,   max: 20,  step: 1,     def: 4,    hint: "Дақ өзеннің 15-км-інде, осы ұзындықта орналасқан" },
+    { key: "D",   name: "Диффузия коэффициенті",        sym: "D",  unit: "км²/сағ",  min: 0,   max: 10,  step: 0.1,   def: 2,    hint: "Ластағыштың кеңістікте жайылуы — кіші параметр ε осыдан шығады" },
+    { key: "v",   name: "Адвекция жылдамдығы",          sym: "v",  unit: "км/сағ",   min: 0.1, max: 5,   step: 0.1,   def: 1,    hint: "Ластағышты ығыстыратын су ағысының жылдамдығы" },
+    { key: "lam", name: "Ыдырау коэффициенті",          sym: "λ",  unit: "1/сағ",    min: 0,   max: 0.2, step: 0.005, def: 0.02, hint: "Сорбция мен химиялық реакциялар есебінен заттың азаюы" },
+    { key: "X",   name: "Су алу орнының координатасы",  sym: "X",  unit: "км",       min: 20,  max: 200, step: 1,     def: 60,   hint: "Өзен бойындағы ауыз су алатын нүкте (дақ 15-км-де)" },
+    { key: "pdk", name: "Шекті рұқсат етілген концентрация", sym: "ШРК", unit: "мг/л", min: 0.5, max: 50, step: 0.5, def: 5, hint: "Су алатын жердегі рұқсат етілген ең үлкен концентрация" }
   ];
   var POL_SCENARIOS = [
-    { name: "Авариялық төгінді",   desc: "5 т мұнай өнімі, су алатын жер 40 км-де", vals: { m: 5,   A: 200, u: 0.8, D: 30, k: 0.2, X: 40, l: 1,   pdk: 0.3 } },
-    { name: "Шағын ағып кету",     desc: "Аз мөлшер, кең әрі ұзақ өзен",          vals: { m: 0.2, A: 300, u: 0.6, D: 40, k: 0.5, X: 60, l: 1,   pdk: 0.3 } },
-    { name: "Баяу дала өзені",     desc: "Ағыс баяу, зат жолда ыдырайды",          vals: { m: 0.4, A: 150, u: 0.3, D: 20, k: 0.6, X: 30, l: 0.5, pdk: 0.3 } },
-    { name: "Су алатын жер жақын", desc: "Жылдам ағыс, 8 км қашықтық",            vals: { m: 1,   A: 250, u: 1.2, D: 50, k: 0.1, X: 8,  l: 0.5, pdk: 0.3 } }
+    { name: "Слайдтағы үлгі",        desc: "D = 2 км²/сағ, v = 1 км/сағ, λ = 0,02 1/сағ", vals: { C0: 78,  l: 4, D: 2,   v: 1,   lam: 0.02, X: 60, pdk: 5 } },
+    { name: "Су алатын жер жақын",   desc: "Су 30-км-де алынады",                         vals: { C0: 78,  l: 4, D: 2,   v: 1,   lam: 0.02, X: 30, pdk: 5 } },
+    { name: "Баяу ағыс",             desc: "v = 0,4 км/сағ, зат жолда ыдырайды",          vals: { C0: 78,  l: 4, D: 2,   v: 0.4, lam: 0.04, X: 60, pdk: 5 } },
+    { name: "Ірі апат",              desc: "Бастапқы концентрация 200 мг/л",              vals: { C0: 200, l: 4, D: 2,   v: 1,   lam: 0.02, X: 60, pdk: 5 } }
   ];
 
   // Концентрацияның түсі: ШРК-дан төмен — қоңыр, 50–100 % — қызғылт сары, асса — қызыл
@@ -1970,7 +2025,7 @@
     var s = sc.svg, W = sc.W, H = 320, k = sc.k;
     var y0 = 118, y1 = 214;                       // өзен жағалаулары
     sc.y0 = y0; sc.y1 = y1;
-    sc.x0 = 96; sc.xI = W - 130;                  // кәсіпорын және су алатын жер
+    sc.x0 = 96; sc.xI = W - 130;                  // дақтың бастапқы орны және су алатын жер
     var defs = svgEl("defs", null, s);
     var g = svgEl("linearGradient", { id: "polRiver", x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
     svgEl("stop", { offset: "0%", "stop-color": "#6fbde8" }, g);
@@ -1984,7 +2039,6 @@
     };
     var riverD = bank(y0, -1) + " L " + W + " " + y1 + " L 0 " + y1 + " Z";
     svgEl("path", { d: riverD }, cp);
-    // шөп пен жағалау
     svgEl("rect", { x: 0, y: 0, width: W, height: H, fill: "#d7ecc4" }, s);
     for (var i = 0; i < W; i += 46) {
       svgEl("path", { d: "M" + (i + 10) + " " + (40 + (i * 7) % 50) + " l3 -7 l3 7", stroke: "#9cc58a", "stroke-width": 2, fill: "none" }, s);
@@ -1992,7 +2046,6 @@
     }
     svgEl("rect", { x: 0, y: y0 - 10, width: W, height: y1 - y0 + 20, fill: "#c9b48c", opacity: ".8" }, s);
     svgEl("path", { d: riverD, fill: "url(#polRiver)" }, s);
-    // ластану дағы: тік жолақтар
     var pg = svgEl("g", { "clip-path": "url(#polClip)" }, s);
     sc.stripes = [];
     var sw = 4;
@@ -2000,13 +2053,12 @@
       sc.stripes.push(svgEl("rect", { x: x, y: y0 - 8, width: sw + 0.6, height: y1 - y0 + 16, fill: "#8a5a2b", opacity: 0 }, pg));
     }
     sc.sw = sw;
-    // ағыс бағыты (жылжымалы жебелер)
     sc.arrows = [];
     for (var j = 0; j < Math.ceil(W / 120); j++) {
       sc.arrows.push(svgEl("path", { d: "M-9 -7 L0 0 L-9 7", fill: "none", stroke: "rgba(255,255,255,.75)", "stroke-width": 3, "stroke-linecap": "round", "stroke-linejoin": "round" }, s));
     }
     sc.flow = 0;
-    // кәсіпорын (жоғарғы жағалауда)
+    // кәсіпорын (жоғарғы жағалауда) — төгінді осы жерден түсті
     var fx = sc.x0;
     var fg = svgEl("g", null, s);
     svgEl("rect", { x: fx - 46, y: 58, width: 70, height: 44, rx: 3, fill: "#9aa7b3", stroke: "#55616d", "stroke-width": 2 }, fg);
@@ -2020,7 +2072,7 @@
     // су алатын жер (төменгі жағалауда)
     var ix = sc.xI;
     var ig = svgEl("g", null, s);
-    svgEl("line", { x1: ix, x2: ix, y1: y0 - 4, y2: y1 + 4, stroke: "#0a0a0a", "stroke-width": 2, "stroke-dasharray": "6 5" }, ig);
+    svgEl("line", { x1: ix, x2: ix, y1: y0 - 4, y2: y1 + 4, stroke: "#10243a", "stroke-width": 2, "stroke-dasharray": "6 5" }, ig);
     svgEl("path", { d: "M" + ix + " " + (y1 - 6) + " V 236", stroke: "#3e4852", "stroke-width": 6 }, ig);
     svgEl("rect", { x: ix - 26, y: 236, width: 52, height: 36, rx: 3, fill: "#ffffff", stroke: "#3e4852", "stroke-width": 2 }, ig);
     svgEl("path", { d: "M" + (ix - 32) + " 238 L" + ix + " 220 L" + (ix + 32) + " 238 Z", fill: "#2a9fd6", stroke: "#3e4852", "stroke-width": 2, "stroke-linejoin": "round" }, ig);
@@ -2034,14 +2086,12 @@
     svgEl("line", { x1: fx, x2: fx, y1: ry - 6, y2: ry + 6, stroke: "#3e4852", "stroke-width": 1.6 }, rg);
     svgEl("path", { d: "M" + (ix - 48) + " " + (ry - 5) + " L" + (ix - 40) + " " + ry + " L" + (ix - 48) + " " + (ry + 5), fill: "none", stroke: "#3e4852", "stroke-width": 1.6 }, rg);
     sc.labelX = svgEl("text", { x: (fx + ix - 40) / 2, y: ry + 6 + 11 * k, "text-anchor": "middle", "font-size": 12 * k, "font-weight": 700, fill: "#2f3943", "font-family": "Gilroy, system-ui, sans-serif" }, rg);
-    // көрсеткіш белгі (су алатын жердегі концентрация)
     var bg = svgEl("g", null, s);
     sc.badgeRect = svgEl("rect", { x: 0, y: 0, rx: 9, ry: 9, width: 170, height: 44, fill: "rgba(11,61,107,.9)" }, bg);
     sc.badgeT = svgEl("text", { x: 12, y: 17, "font-size": 11.5, fill: "#cfe6f7", "font-family": "Gilroy, system-ui, sans-serif" }, bg);
     sc.badgeC = svgEl("text", { x: 12, y: 35, "font-size": 15, "font-weight": 700, fill: "#ffffff", "font-family": "Gilroy, system-ui, sans-serif" }, bg);
     sc.badge = bg;
     sc.badgeK = W >= 1100 ? 1.4 : 1.35;
-    // түстер шартты белгісі
     var lg = svgEl("g", { transform: "translate(" + (W >= 1100 ? 250 : 200) + ",12)" }, s);
     var items = [["#8a5a2b", "ШРК-дан төмен"], ["#f08c00", "ШРК-ға жақын"], ["#d62d20", "ШРК-дан жоғары"]];
     var lk = W >= 1100 ? 1.25 : 1.35, lx = 0;
@@ -2056,8 +2106,8 @@
   }
 
   function polSceneDraw(sc, st, dt) {
-    var p = st.p, P = st.full.P, t = st.t;
-    sc.flow = (sc.flow + dt * (18 + 30 * p.u)) % 120;
+    var p = st.p, t = st.t;
+    sc.flow = (sc.flow + dt * (18 + 30 * p.v / 3.6)) % 120;
     sc.arrows.forEach(function (a, i) {
       var x = (i * 120 + sc.flow) % (sc.W + 20) - 10;
       a.setAttribute("transform", "translate(" + x.toFixed(1) + "," + ((sc.y0 + sc.y1) / 2) + ")");
@@ -2065,20 +2115,19 @@
     if (!sc.dirty && sc.lastT === t) return;
     sc.dirty = false;
     sc.lastT = t;
-    var kmPerPx = p.X / (sc.xI - sc.x0);
+    var kmPerPx = (p.X - POL_XS) / (sc.xI - sc.x0);
     for (var i = 0; i < sc.stripes.length; i++) {
-      var km = ((i + 0.5) * sc.sw - sc.x0) * kmPerPx;
-      var cval = polConc(P, km, t, true);
-      var stl = plumeStyle(cval / p.pdk);
+      var km = POL_XS + ((i + 0.5) * sc.sw - sc.x0) * kmPerPx;
+      var stl = plumeStyle(polAt(st.full, km, t) / p.pdk);
       var r = sc.stripes[i];
       if (stl) { r.setAttribute("fill", stl.fill); r.setAttribute("opacity", stl.op); }
       else r.setAttribute("opacity", 0);
     }
-    sc.labelX.textContent = fmt(p.X, 0) + " км";
-    var cI = polConc(P, p.X, t, true);
+    sc.labelX.textContent = fmt(p.X - POL_XS, 0) + " км";
+    var cI = interp(st.full.t, st.full.y, t);
     sc.badgeT.textContent = fmt(t, 1) + "-сағат · су алатын жерде";
     sc.badgeC.textContent = "C = " + fmt(cI, cI < 10 ? 2 : 1) + " мг/л";
-    sc.badgeC.setAttribute("fill", cI > p.pdk ? "#ff6b5e" : "#ffffff");
+    sc.badgeC.setAttribute("fill", cI > p.pdk ? "#ff8a7a" : "#ffffff");
     var w = 170;
     try { w = Math.ceil(Math.max(sc.badgeT.getComputedTextLength(), sc.badgeC.getComputedTextLength()) + 24); } catch (e) { /* жасырын */ }
     if (w > 24) sc.badgeRect.setAttribute("width", w);
@@ -2087,10 +2136,66 @@
     sc.badge.setAttribute("transform", "translate(" + Math.round(bx) + "," + (sc.y0 - 44 * sc.badgeK - 12) + ") scale(" + sc.badgeK + ")");
   }
 
+  // Слайдтағыдай екінші график: C(x) профилі t = 0, 10, 20, 40 сағатта
+  var polProfileChart = null;
+  function polProfileTimes(T) { return T >= 40 ? POL_PROFILE_T : [0, T / 4, T / 2, T]; }
+  function polProfileInit(page) {
+    var cv = page.root.querySelector(".profile-chart canvas");
+    if (typeof Chart === "undefined" || !cv) return;
+    var ds = POL_PROFILE_COL.map(function (col) {
+      return { label: "", data: [], borderColor: col, borderWidth: 2.6, pointRadius: 0, fill: false, tension: 0.2 };
+    });
+    ds.push({ label: "Ағымдағы уақыт", data: [], borderColor: "#10243a", borderWidth: 2, borderDash: [6, 5], pointRadius: 0, fill: false });
+    ds.push({ label: "ШРК", data: [], borderColor: "#c0392b", borderWidth: 1.6, borderDash: [4, 4], pointRadius: 0, fill: false });
+    ds.push({ label: "Су алу орны", data: [], borderColor: "rgba(16,36,58,.35)", borderWidth: 1.5, pointRadius: 0, fill: false });
+    polProfileChart = new Chart(cv.getContext("2d"), {
+      type: "line",
+      data: { datasets: ds },
+      options: {
+        responsive: true, maintainAspectRatio: false, animation: { duration: 300 },
+        interaction: { mode: "nearest", axis: "x", intersect: false },
+        scales: {
+          x: { type: "linear", min: 0, max: 100, title: { display: true, text: "x, км", font: { weight: "600" } }, ticks: { callback: function (v) { return fmt(v, 0); } }, grid: { color: "rgba(16,36,58,.06)" } },
+          y: { min: 0, title: { display: true, text: "Концентрация C, мг/л", font: { weight: "600" } }, ticks: { callback: function (v) { return fmt(v, 0); } }, grid: { color: "rgba(16,36,58,.06)" } }
+        },
+        plugins: {
+          legend: { position: "bottom", labels: { usePointStyle: true, pointStyle: "line", boxWidth: 30, padding: 14, filter: function (it, data) { return data.datasets[it.datasetIndex].data.length > 0; } } },
+          tooltip: { callbacks: { title: function (items) { return items.length ? "x = " + fmt(items[0].parsed.x, 0) + " км" : ""; }, label: function (it) { return it.dataset.label + ": " + fmt(it.parsed.y, 2) + " мг/л"; } } }
+        }
+      }
+    });
+  }
+  function polProfileData(sim, t) {
+    var out = [], step = Math.max(1, Math.round(sim.x.length / 200));
+    for (var i = 0; i < sim.x.length; i += step) out.push({ x: sim.x[i], y: polAt(sim, sim.x[i], t) });
+    return out;
+  }
+  function polProfileUpdate(st) {
+    if (!polProfileChart) return;
+    var ds = polProfileChart.data.datasets, times = polProfileTimes(st.T);
+    times.forEach(function (tt, i) {
+      ds[i].label = "t = " + fmt(tt, 0) + " сағ";
+      ds[i].data = polProfileData(st.full, tt);
+    });
+    var top = Math.max(st.p.C0, st.p.pdk) * 1.08;
+    ds[5].data = [{ x: 0, y: st.p.pdk }, { x: st.full.L, y: st.p.pdk }];
+    ds[6].data = [{ x: st.p.X, y: 0 }, { x: st.p.X, y: top }];
+    polProfileChart.options.scales.x.max = st.full.L;
+    polProfileChart.options.scales.y.max = top;
+    polProfileTime(st);
+  }
+  function polProfileTime(st) {
+    if (!polProfileChart || !st.full) return;
+    var ds = polProfileChart.data.datasets;
+    ds[4].label = "Ағымдағы уақыт (t = " + fmt(st.t, 1) + " сағ)";
+    ds[4].data = polProfileData(st.full, st.t);
+    polProfileChart.update("none");
+  }
+
   var polPage = createPage({
     id: "pollution",
     sceneTitle: "Өзендегі ластану дағы",
-    sceneSub: "Төгілген зат ағыспен бірге жылжып, жайылып, біртіндеп ыдырайды. Уақыт жүгірткісімен дақтың қай жерде екенін көріңіз.",
+    sceneSub: "Ластағыш ағыспен ығысып (адвекция), кеңістікте жайылып (диффузия), біртіндеп ыдырайды. Уақыт жүгірткісімен дақтың қай жерде екенін көріңіз.",
     sceneClass: "river",
     sceneH: 320,
     tUnit: "сағат",
@@ -2098,51 +2203,64 @@
     stats: [
       { k: "Су алатын жердегі ең үлкен концентрация", u: "мг/л" },
       { k: "Шыңға жету уақыты", u: "сағат" },
-      { k: "Кіші параметр ε = D/(uX)", u: "өлшемсіз" }
+      { k: "Кіші параметр ε = D/(vℓ)", u: "өлшемсіз" }
     ],
     chartTitle: "Су алатын жердегі концентрация графигі",
-    chartSub: "Толық модель мен нөлінші жуықтаудың (ε = 0, дисперсиясыз) салыстыруы. График дақ су алатын жерден өтетін уақытқа үлкейтілген; тік сызық — уақыт жүгірткісінің орны.",
-    modelSub: "Платформа өзендегі ластағыштың тасымалдану-дисперсия теңдеуін аналитикалық түрде шешеді.",
+    chartSub: "Толық модель мен нөлінші жуықтаудың (ε = 0, диффузиясыз) салыстыруы. График дақ су алатын жерден өтетін уақытқа үлкейтілген; тік сызық — уақыт жүгірткісінің орны.",
+    extraHTML:
+      '<section class="card profile-chart">' +
+        '<h2>Концентрация профилі C(x)</h2>' +
+        '<p class="sub">Өзен бойындағы концентрация t = 0, 10, 20, 40 сағатта (слайдтағы үлгідегідей). Үзік сызық — уақыт жүгірткісі көрсетіп тұрған сәт.</p>' +
+        '<div class="chart-wrap"><canvas aria-label="Концентрация профилі"></canvas></div>' +
+      '</section>',
+    modelSub: "Платформа ластағыштың адвекция–диффузия теңдеуін ақырлы айырымдар әдісімен және Рунге–Кутта әдісімен сандық түрде шешеді.",
     modelHTML:
-      '<div class="block"><h3>1. Тасымалдану–дисперсия теңдеуі</h3>' +
-        '<div class="formula"><span class="tex" data-display="1">\\frac{\\partial C}{\\partial t} + u\\,\\frac{\\partial C}{\\partial x} = D\\,\\frac{\\partial^2 C}{\\partial x^2} - k\\,C</span></div>' +
-        '<ul><li><span class="tex">C(x,t)</span> — ластағыштың концентрациясы, мг/л;</li>' +
-        '<li><span class="tex">u</span> — ағыс жылдамдығы: зат ағыспен бірге жылжиды;</li>' +
-        '<li><span class="tex">D</span> — бойлық дисперсия: дақ өзен бойымен жайылады;</li>' +
-        '<li><span class="tex">k</span> — табиғи ыдырау жылдамдығы.</li></ul></div>' +
-      '<div class="block"><h3>2. Аналитикалық шешім</h3>' +
-        '<div class="formula"><span class="tex" data-display="1">C(x,t) = \\frac{C_0}{2}\\,e^{-kt}\\left[\\operatorname{erf}\\frac{x-ut+\\ell_0/2}{2\\sqrt{Dt}} - \\operatorname{erf}\\frac{x-ut-\\ell_0/2}{2\\sqrt{Dt}}\\right]</span></div>' +
-        '<div class="formula"><span class="tex" data-display="1">C_0 = \\frac{m}{A\\,\\ell_0}</span></div>' +
-        '<p>Бастапқыда ластағыш <span class="tex">\\ell_0</span> ұзындықтағы бөлікте біркелкі таралған деп алынады. <span class="tex">\\operatorname{erf}</span> — қателіктер функциясы.</p></div>' +
-      '<div class="block"><h3>3. Кіші параметр ε</h3>' +
-        '<div class="formula"><span class="tex" data-display="1">\\xi = \\frac{x}{X},\\quad \\tau = \\frac{ut}{X}:\\qquad \\frac{\\partial C}{\\partial \\tau} + \\frac{\\partial C}{\\partial \\xi} = \\varepsilon\\,\\frac{\\partial^2 C}{\\partial \\xi^2} - \\kappa\\,C,\\qquad \\varepsilon = \\frac{D}{uX}</span></div>' +
-        '<p><b>Нөлінші жуықтауда</b> (ε = 0) дақ пішінін өзгертпей, тек ағыспен жылжиды:</p>' +
-        '<div class="formula"><span class="tex" data-display="1">C^{(0)}(x,t) = C_0\\,e^{-kt}\\ \\ \\text{егер}\\ \\ |x-ut| &lt; \\ell_0/2</span></div>' +
-        '<p>ε өте кіші болса да, дақтың шеттерінде оның әсері шешуші: дисперсия дақты жайып, шыңды бірнеше есе төмендетеді. Бұл — <b>шекаралық қабат</b> құбылысы.</p></div>' +
-      '<div class="block"><h3>4. Қауіп деңгейі</h3>' +
-        '<div class="formula"><span class="tex" data-display="1">C_{\\max} = \\max_t\\, C(X,t)</span></div>' +
-        '<ul><li><b>ҚАУІП:</b> <span class="tex">C_{\\max} &gt; \\text{ШРК}</span> — су алуды тоқтату керек;</li>' +
+      '<div class="block"><h3>1. Ластағыштардың таралу моделі</h3>' +
+        '<div class="formula"><span class="tex" data-display="1">\\frac{\\partial C}{\\partial t} = D\\,\\frac{\\partial^2 C}{\\partial x^2} - v\\,\\frac{\\partial C}{\\partial x} - \\lambda C</span></div>' +
+        '<ul><li><span class="tex">C(x,t)</span> — ластағыштың концентрациясы;</li>' +
+        '<li><span class="tex">D</span> — диффузия коэффициенті: ластағыштың кеңістікте жайылуы;</li>' +
+        '<li><span class="tex">v</span> — адвекция жылдамдығы: ластағыштың су ағысымен ығысуы;</li>' +
+        '<li><span class="tex">\\lambda</span> — ыдырау: сорбциялық процестер мен химиялық реакциялар.</li></ul>' +
+        '<p>Су қоймасының акваториясы үшін екі өлшемді түрі:</p>' +
+        '<div class="formula"><span class="tex" data-display="1">\\frac{\\partial C}{\\partial t} = D\\left(\\frac{\\partial^2 C}{\\partial x^2} + \\frac{\\partial^2 C}{\\partial y^2}\\right) - v\\left(\\frac{\\partial C}{\\partial x} + \\frac{\\partial C}{\\partial y}\\right) - \\lambda C</span></div>' +
+        '<p>Сайтта өзен бойымен бір өлшемді түрі шешіледі.</p></div>' +
+      '<div class="block"><h3>2. Ақырлы айырымдар әдісі</h3>' +
+        '<div class="formula"><span class="tex" data-display="1">D\\,\\frac{\\partial^2 C}{\\partial x^2} \\approx D\\,\\frac{C_{i+1} - 2C_i + C_{i-1}}{dx^2}</span></div>' +
+        '<div class="formula"><span class="tex" data-display="1">-v\\,\\frac{\\partial C}{\\partial x} \\approx -v\\,\\frac{C_i - C_{i-1}}{dx}</span></div>' +
+        '<p>Жиынтық схема:</p>' +
+        '<div class="formula"><span class="tex" data-display="1">\\frac{dC_i}{dt} = D\\,\\frac{C_{i+1} - 2C_i + C_{i-1}}{dx^2} - v\\,\\frac{C_i - C_{i-1}}{dx} - \\lambda C_i</span></div>' +
+        '<p>Кеңістік қадамы <span class="tex">dx = 1</span> км.</p></div>' +
+      '<div class="block"><h3>3. Уақыт бойынша Рунге–Кутта әдісі</h3>' +
+        '<div class="formula"><span class="tex" data-display="1">y_{n+1} = y_n + \\frac{h}{6}\\left(k_1 + 2k_2 + 2k_3 + k_4\\right)</span></div>' +
+        '<p>Әр түйіндегі <span class="tex">C_i</span> мәндері жүйесі 4-ші ретті Рунге–Кутта әдісімен шешіледі (<span class="tex">h \\le 0{,}05</span> сағ).</p>' +
+        '<p>Слайдтағы үлгі параметрлері: <span class="tex">D = 2</span> км²/сағ, <span class="tex">v = 1</span> км/сағ, <span class="tex">\\lambda = 0{,}02</span> 1/сағ, <span class="tex">dx = 1</span> км.</p></div>' +
+      '<div class="block"><h3>4. Кіші параметр ε және қауіп деңгейі</h3>' +
+        '<div class="formula"><span class="tex" data-display="1">\\varepsilon = \\frac{D}{v\\,\\ell}, \\qquad \\ell = X - 15\\ \\text{км}</span></div>' +
+        '<p><b>Нөлінші жуықтауда</b> (ε = 0) дақ пішінін өзгертпей, тек ағыспен жылжиды және ыдырайды:</p>' +
+        '<div class="formula"><span class="tex" data-display="1">C^{(0)}(x,t) = C(x - vt,\\,0)\\,e^{-\\lambda t}</span></div>' +
+        '<ul><li><b>ҚАУІП:</b> <span class="tex">C_{\\max}(X) &gt; \\text{ШРК}</span>;</li>' +
         '<li><b>НАЗАР АУДАРЫҢЫЗ:</b> <span class="tex">0{,}5\\,\\text{ШРК} \\le C_{\\max} \\le \\text{ШРК}</span>;</li>' +
-        '<li><b>ҚАЛЫПТЫ:</b> <span class="tex">C_{\\max} &lt; 0{,}5\\,\\text{ШРК}</span>.</li></ul>' +
-        '<p>Бірліктер: <span class="tex">1\\ \\text{м/с} = 3{,}6\\ \\text{км/сағ}</span>, <span class="tex">1\\ \\text{т} = 10^9\\ \\text{мг}</span>, <span class="tex">1\\ \\text{м}^3 = 1000\\ \\text{л}</span>.</p></div>',
+        '<li><b>ҚАЛЫПТЫ:</b> <span class="tex">C_{\\max} &lt; 0{,}5\\,\\text{ШРК}</span>.</li></ul></div>',
     fields: POL_FIELDS,
     scenarios: POL_SCENARIOS,
     simulate: polSimulate,
     analyze: polAnalyze,
     sceneSetup: polSceneSetup,
     sceneDraw: polSceneDraw,
+    onInit: polProfileInit,
+    onUpdate: polProfileUpdate,
+    onTime: polProfileTime,
     chart: {
       yTitle: "Концентрация, мг/л",
       yTick: function (v) { return fmt(v, Math.abs(v - Math.round(v)) > 1e-9 ? (Math.abs(v * 10 - Math.round(v * 10)) > 1e-9 ? 2 : 1) : 0); },
       yTooltip: function (v) { return fmt(v, 3) + " мг/л"; },
-      // Дақ су алатын жерден өтетін уақыт аралығы үлкейтіліп көрсетіледі
       xRange: function (full, zero) {
         var top = Math.max(peakOf(full.t, full.y).v, peakOf(zero.t, zero.y).v), a = null, b = null;
         [full, zero].forEach(function (sim) {
           for (var i = 0; i < sim.y.length; i++) if (sim.y[i] > top * 0.01) { if (a === null || sim.t[i] < a) a = sim.t[i]; if (b === null || sim.t[i] > b) b = sim.t[i]; }
         });
         if (a === null || top <= 0) return [0, full.T];
-        var pad = Math.max((b - a) * 0.6, 0.5);
+        var pad = Math.max((b - a) * 0.4, 1);
         var lo = Math.max(0, Math.floor(a - pad)), hi = Math.min(full.T, Math.ceil(b + pad));
         return [lo, Math.max(hi, lo + 1)];
       },
@@ -2153,7 +2271,7 @@
         { label: "ШРК-дан асу сәті", data: [], showLine: false, pointRadius: 8, pointHoverRadius: 10, pointBackgroundColor: "#ffffff", pointBorderColor: "#c0392b", pointBorderWidth: 3, borderColor: "#c0392b", backgroundColor: "#ffffff", order: 0 }
       ],
       fill: function (ds, full, zero, p, r) {
-        var xy = function (sim) { var out = []; for (var i = 0; i < sim.t.length; i += 2) out.push({ x: sim.t[i], y: sim.y[i] }); return out; };
+        var xy = function (sim) { var out = []; for (var i = 0; i < sim.t.length; i++) out.push({ x: sim.t[i], y: sim.y[i] }); return out; };
         ds[0].data = xy(full);
         ds[1].data = xy(zero);
         ds[2].data = [{ x: 0, y: p.pdk }, { x: full.T, y: p.pdk }];
@@ -2163,79 +2281,94 @@
   });
 
   /* =========================================================
-     3. Эпидемия динамикасы: SIR моделі + кіші параметр ε
-        dS/dt = −β(1−q)SI/N,  dI/dt = β(1−q)SI/N − γI − εI,
-        dR/dt = γI,  dD/dt = εI
+     3. Эпидемия динамикасы: SEIRD моделі (слайд: 14)
+        dS/dt = −β·S·I/N·(1−q),  dE/dt = β·S·I/N·(1−q) − σE,
+        dI/dt = σE − γI − μI,  dR/dt = γI,  dD/dt = μI
      ========================================================= */
   var EP_T = 120, EP_H = 0.1;
   function epiSimulate(p, useEps) {
-    var N = p.N * 1000, gamma = 1 / p.dur, beta = p.R0 * gamma * (1 - p.q / 100), eps = useEps ? p.eps : 0;
+    var N = p.N, beta = p.beta * (1 - p.q), mu = useEps ? p.mu : 0;
     var I0 = Math.min(p.I0, N);
-    function f(S, I) {
-      var inf = beta * S * I / N;
-      return [-inf, inf - gamma * I - eps * I, gamma * I, eps * I];
+    function f(y) {
+      var inf = beta * y[0] * y[2] / N;
+      return [-inf, inf - p.sigma * y[1], p.sigma * y[1] - p.gamma * y[2] - mu * y[2], p.gamma * y[2], mu * y[2]];
     }
-    var y = [N - I0, I0, 0, 0];
-    var ts = [0], S = [y[0]], I = [y[1]], R = [0], D = [0], Hd = [p.h / 100 * y[1]];
-    var n = Math.round(EP_T / EP_H);
+    var y = [N - I0, 0, I0, 0, 0];
+    var ts = [0], S = [y[0]], E = [0], I = [y[2]], R = [0], D = [0];
+    var n = Math.round(EP_T / EP_H), h = EP_H, j;
     for (var i = 0; i < n; i++) {
-      var h = EP_H;
-      var k1 = f(y[0], y[1]);
-      var k2 = f(y[0] + h / 2 * k1[0], y[1] + h / 2 * k1[1]);
-      var k3 = f(y[0] + h / 2 * k2[0], y[1] + h / 2 * k2[1]);
-      var k4 = f(y[0] + h * k3[0], y[1] + h * k3[1]);
-      for (var j = 0; j < 4; j++) y[j] = Math.max(y[j] + h / 6 * (k1[j] + 2 * k2[j] + 2 * k3[j] + k4[j]), 0);
+      var k1 = f(y);
+      var y2 = y.map(function (v, k) { return v + h / 2 * k1[k]; });
+      var k2 = f(y2);
+      var y3 = y.map(function (v, k) { return v + h / 2 * k2[k]; });
+      var k3 = f(y3);
+      var y4 = y.map(function (v, k) { return v + h * k3[k]; });
+      var k4 = f(y4);
+      for (j = 0; j < 5; j++) y[j] = Math.max(y[j] + h / 6 * (k1[j] + 2 * k2[j] + 2 * k3[j] + k4[j]), 0);
       ts.push(Math.round((i + 1) * h * 10) / 10);
-      S.push(y[0]); I.push(y[1]); R.push(y[2]); D.push(y[3]);
-      Hd.push(p.h / 100 * y[1]);
+      S.push(y[0]); E.push(y[1]); I.push(y[2]); R.push(y[3]); D.push(y[4]);
     }
-    return { t: ts, S: S, I: I, R: R, D: D, y: Hd, T: EP_T, N: N, Reff: p.R0 * (1 - p.q / 100) };
+    return { t: ts, S: S, E: E, I: I, R: R, D: D, y: I, T: EP_T, N: N, R0: beta / (p.gamma + mu), eps: p.mu / p.gamma };
+  }
+  // Салыстыру үшін: карантинсіз (q = 0) жағдай
+  function epiNoQuarantine(p) {
+    var p0 = {};
+    Object.keys(p).forEach(function (k) { p0[k] = p[k]; });
+    p0.q = 0;
+    return epiSimulate(p0, true);
   }
   function epiAnalyze(full, zero, p) {
-    var pk = peakOf(full.t, full.y), pz = peakOf(zero.t, zero.y);
-    var ratio = pk.v / p.B;
+    var pk = peakOf(full.t, full.I), pz = peakOf(zero.t, zero.I);
+    var need = p.h / 100 * pk.v, ratio = need / p.B;
     var r = { level: ratio > 1 ? "bad" : ratio >= 0.7 ? "warn" : "ok", peak: pk, t1: null };
     var pct = fmt(ratio * 100, 0);
     if (r.level === "bad") {
-      r.t1 = crossUp(full.t, full.y, p.B);
+      r.t1 = crossUp(full.t, full.I, p.B / (p.h / 100));
       r.text = "Аурухана төсектері " + fmt(r.t1, 1) + "-тәулікте жетпей қалады: шыңда (" + fmt(pk.t, 0) + "-тәулік) " +
-        fmtPeople(pk.v) + " төсек қажет, ал бар болғаны " + fmtPeople(p.B) + ".";
+        fmtPeople(pk.v) + " адам ауырады, оның " + fmtPeople(need) + "-іне төсек қажет, ал бар болғаны " + fmtPeople(p.B) + ".";
     } else if (r.level === "warn") {
-      r.text = "Шыңда (" + fmt(pk.t, 0) + "-тәулік) төсектердің " + pct + " %-ы толады. Қосымша төсек қорын дайындау керек.";
-    } else if (full.Reff < 1) {
-      r.text = "Тиімді репродукция саны R = " + fmt(full.Reff, 2) + " < 1: індет өршімейді, төсек жеткілікті.";
+      r.text = "Шыңда (" + fmt(pk.t, 0) + "-тәулік) " + fmtPeople(pk.v) + " адам ауырады, төсектердің " + pct + " %-ы толады. Қосымша төсек қорын дайындау керек.";
+    } else if (full.R0 < 1) {
+      r.text = "Тиімді репродукция саны R = " + fmt(full.R0, 2) + " < 1: індет өршімейді, төсек жеткілікті.";
     } else {
-      r.text = EP_T + " тәулік ішінде төсек жеткілікті: шыңда төсектердің " + pct + " %-ы ғана толады.";
+      r.text = EP_T + " тәулік ішінде төсек жеткілікті: шыңда " + fmtPeople(pk.v) + " адам ауырады, төсектердің " + pct + " %-ы ғана толады.";
     }
-    r.note = pk.t >= EP_T - 0.05 && full.Reff >= 1 ? "Ескерту: шың әлі алда — індет " + EP_T + " тәуліктен кейін де өршуі мүмкін." : null;
-    var infected = (full.N - full.S[full.S.length - 1]) / full.N * 100;
-    r.stats = [fmtPeople(pk.v), fmt(pk.t, 0), fmt(infected, infected < 10 ? 1 : 0)];
+    r.note = pk.t >= EP_T - 0.05 && full.R0 >= 1 ? "Ескерту: шың әлі алда — індет " + EP_T + " тәуліктен кейін де өршуі мүмкін." : null;
+    r.stats = [fmtPeople(pk.v), fmt(pk.t, 0), fmt(full.eps, 3)];
     var dEnd = full.D[full.D.length - 1];
-    r.eps = "Кіші параметрдің әсері: ε ескерілсе, шыңдағы төсек қажеттілігі " + fmtSigned(pk.v - pz.v, 0) +
-      " төсекке өзгереді (ε = 0 болса — " + fmtPeople(pz.v) + "). " + EP_T + " тәулікте ε·I мүшесі бойынша шығын: " + fmtPeople(dEnd) + " адам.";
+    r.eps = "Кіші параметрдің әсері (ε = μ/γ): μ ескерілмесе, шыңда " + fmtPeople(pz.v) + " адам ауырар еді; толық модельде — " +
+      fmtPeople(pk.v) + " (" + fmtSigned(pk.v - pz.v, 0) + "). " + EP_T + " тәулікте қайтыс болғандар: " + fmtPeople(dEnd) + " адам.";
     return r;
   }
 
   var EPI_FIELDS = [
-    { key: "N",   name: "Қала халқы",                   sym: "N",   unit: "мың адам", min: 10,  max: 3000, step: 10,  def: 500, hint: "Бақыланатын қаланың тұрғындар саны" },
-    { key: "I0",  name: "Бастапқы науқастар",           sym: "I₀",  unit: "адам",   min: 1,   max: 5000, step: 1,    def: 50,  hint: "Бақылау басталған күнгі ауырып жүргендер" },
-    { key: "R0",  name: "Базалық репродукция саны",     sym: "R₀",  unit: "",       min: 0.5, max: 6,    step: 0.1,  def: 3,   hint: "Бір науқас орта есеппен қанша адамға жұқтырады" },
-    { key: "dur", name: "Аурудың ұзақтығы",             sym: "τ",   unit: "тәулік", min: 2,   max: 21,   step: 1,    def: 10,  hint: "Науқастың жұқпалы болып жүретін уақыты, γ = 1/τ" },
-    { key: "q",   name: "Карантин тиімділігі",          sym: "q",   unit: "%",      min: 0,   max: 90,   step: 1,    def: 0,   hint: "Байланыстардың қаншалықты азайғаны" },
-    { key: "h",   name: "Ауруханаға түсетіндер үлесі",  sym: "h",   unit: "%",      min: 0.5, max: 20,   step: 0.5,  def: 5,   hint: "Науқастардың қанша бөлігіне аурухана төсегі қажет" },
-    { key: "B",   name: "Аурухана төсектері",           sym: "B",   unit: "төсек",  min: 100, max: 20000, step: 100, def: 2000, hint: "Қаладағы инфекциялық төсектер саны" },
-    { key: "eps", name: "Өлім-жітім коэффициенті",      sym: "ε",   unit: "1/тәул", min: 0,   max: 0.01, step: 0.0005, def: 0.001, hint: "Кіші параметр: γ-мен салыстырғанда өте аз" }
+    { key: "N",     name: "Халық саны",                 sym: "N",  unit: "адам",    min: 1000, max: 1000000, step: 1000, def: 10000, hint: "Бақыланатын елді мекеннің тұрғындары" },
+    { key: "I0",    name: "Бастапқы ауырғандар",        sym: "I₀", unit: "адам",    min: 1,    max: 1000,    step: 1,    def: 10,    hint: "Бақылау басталған күнгі ауырып жүргендер" },
+    { key: "beta",  name: "Жұқтыру жылдамдығы",          sym: "β",  unit: "1/тәул",  min: 0.05, max: 1.5,     step: 0.01, def: 0.5,   hint: "Бір науқастың тәулігіне жұқтыратын байланыстары" },
+    { key: "sigma", name: "Инкубациядан ауруға өту",     sym: "σ",  unit: "1/тәул",  min: 0.05, max: 1,       step: 0.01, def: 0.2,   hint: "1/σ — инкубациялық кезеңнің ұзақтығы (5 тәулік)" },
+    { key: "gamma", name: "Сауығу жылдамдығы",           sym: "γ",  unit: "1/тәул",  min: 0.02, max: 0.5,     step: 0.01, def: 0.1,   hint: "1/γ — аурудың ұзақтығы (10 тәулік)" },
+    { key: "mu",    name: "Өлім-жітім",                  sym: "μ",  unit: "1/тәул",  min: 0,    max: 0.05,    step: 0.001, def: 0.005, hint: "Кіші параметр: γ-мен салыстырғанда өте аз (ε = μ/γ)" },
+    { key: "q",     name: "Карантин коэффициенті",       sym: "q",  unit: "",        min: 0,    max: 0.9,     step: 0.05, def: 0,     hint: "Байланыстардың қаншалықты азайғаны: 0 — карантинсіз" },
+    { key: "h",     name: "Ауруханаға түсетіндер үлесі", sym: "h",  unit: "%",       min: 1,    max: 50,      step: 1,    def: 10,    hint: "Ауырғандардың қанша бөлігіне төсек қажет" },
+    { key: "B",     name: "Аурухана төсектері",          sym: "B",  unit: "төсек",   min: 10,   max: 100000,  step: 10,   def: 180,   hint: "Елді мекендегі инфекциялық төсектер саны" }
   ];
+  var EPI_BASE = { N: 10000, I0: 10, beta: 0.5, sigma: 0.2, gamma: 0.1, mu: 0.005, h: 10, B: 180 };
+  function epiVals(over) {
+    var v = {};
+    Object.keys(EPI_BASE).forEach(function (k) { v[k] = EPI_BASE[k]; });
+    v.q = 0;
+    Object.keys(over).forEach(function (k) { v[k] = over[k]; });
+    return v;
+  }
   var EPI_SCENARIOS = [
-    { name: "Жаңа вирус",       desc: "R₀ = 3, шектеу жоқ",               vals: { N: 500, I0: 50,  R0: 3,   dur: 10, q: 0,  h: 5, B: 2000, eps: 0.001 } },
-    { name: "Карантин",         desc: "Байланыстар 40 %-ға азайды",       vals: { N: 500, I0: 50,  R0: 3,   dur: 10, q: 40, h: 4, B: 3000, eps: 0.001 } },
-    { name: "Маусымдық тұмау",  desc: "Жұқпалылығы төмен, жеңіл өтеді",  vals: { N: 500, I0: 1000, R0: 1.4, dur: 7, q: 0,  h: 2, B: 2000, eps: 0.0005 } },
-    { name: "Қатаң карантин",   desc: "Байланыстар 70 %-ға азайды",       vals: { N: 500, I0: 50,  R0: 3,   dur: 10, q: 70, h: 5, B: 2000, eps: 0.001 } }
+    { name: "Слайдтағы үлгі: карантинсіз", desc: "N = 10 000, β = 0,5, q = 0",       vals: epiVals({ q: 0 }) },
+    { name: "Карантинмен (q = 0,5)",       desc: "Байланыстар екі есе азайды",      vals: epiVals({ q: 0.5 }) },
+    { name: "Әлсіз жұқпалы ауру",          desc: "β = 0,2, карантинсіз",             vals: epiVals({ beta: 0.2 }) },
+    { name: "Қатаң карантин",              desc: "q = 0,8: R < 1",                   vals: epiVals({ q: 0.8 }) }
   ];
 
   var EP_DOTS = 200;
-  var EP_COL = { S: "#a9bccf", I: "#e3342f", R: "#1f9d55", D: "#0a0a0a" };
-  // Тұрақты кездейсоқ ретпен орналасу (науқастар қала бойынша шашыраңқы көрінеді)
+  var EP_COL = { S: "#a9bccf", E: "#f0a020", I: "#e3342f", R: "#1f9d55", D: "#10243a" };
   var epOrder = (function () {
     var a = [], seed = 7;
     for (var i = 0; i < EP_DOTS; i++) a.push(i);
@@ -2247,7 +2380,7 @@
   })();
 
   function epiSceneSetup(sc) {
-    var s = sc.svg, W = sc.W, H = 350, k = sc.k, wide = W >= 1100;
+    var s = sc.svg, W = sc.W, H = 380, k = sc.k, wide = W >= 1100;
     var defs = svgEl("defs", null, s);
     var sym = svgEl("symbol", { id: "epPerson", viewBox: "-10 -14 20 28", overflow: "visible" }, defs);
     svgEl("circle", { cx: 0, cy: -8, r: 5.2 }, sym);
@@ -2255,10 +2388,10 @@
     var panelW = wide ? 300 : 212;
     var gx0 = 18, gx1 = W - panelW - 18;
     var cols = wide ? 25 : 20, rows = EP_DOTS / cols;
-    var top = 14, gridH = wide ? 262 : 270;
+    var top = 14, gridH = wide ? 262 : 250;
     var dx = (gx1 - gx0) / cols, dy = gridH / rows;
     var size = Math.min(dx, dy) * 0.92;
-    svgEl("rect", { x: 6, y: 4, width: gx1 - 0, height: H - 10, rx: 14, fill: "#ffffff", stroke: "#dbe6f0" }, s);
+    svgEl("rect", { x: 6, y: 4, width: gx1, height: H - 10, rx: 14, fill: "#ffffff", stroke: "#dbe6f0" }, s);
     sc.people = [];
     for (var i = 0; i < EP_DOTS; i++) {
       var c = i % cols, r = Math.floor(i / cols);
@@ -2268,25 +2401,23 @@
         width: size.toFixed(1), height: size.toFixed(1), fill: EP_COL.S
       }, s));
     }
-    // шартты белгілер мен сандар
     sc.legend = {};
-    var ly = top + gridH + 24;
-    var items = [["S", "Сау"], ["I", "Ауырған"], ["R", "Жазылған"], ["D", "Қайтыс болған"]];
-    var fs = 12 * (wide ? 1.25 : 1.3);
+    var ly = top + gridH + 26;
+    var items = [["S", "Осал"], ["E", "Инкубация"], ["I", "Ауырған"], ["R", "Сауыққан"], ["D", "Қайтыс болған"]];
+    var fs = 12 * (wide ? 1.2 : 1.3);
     items.forEach(function (it, n) {
-      var col = wide ? n : n % 2, row = wide ? 0 : Math.floor(n / 2);
-      var x = gx0 + col * (wide ? (gx1 - gx0) / 4 : (gx1 - gx0) / 2);
-      var y = ly + row * (fs + 12);
+      var col = wide ? (n < 3 ? n : n - 3) : n % 2, row = wide ? (n < 3 ? 0 : 1) : Math.floor(n / 2);
+      var x = gx0 + col * (wide ? (gx1 - gx0) / 3 : (gx1 - gx0) / 2);
+      var y = ly + row * (fs + 11);
       svgEl("circle", { cx: x + 7, cy: y + 7 - fs * 0.35, r: 7, fill: EP_COL[it[0]] }, s);
       var tx = svgEl("text", { x: x + 20, y: y + 7, "font-size": fs, "font-weight": 600, fill: "#2f3943", "font-family": "Gilroy, system-ui, sans-serif" }, s);
       tx.textContent = it[1] + ": —";
       sc.legend[it[0]] = { el: tx, name: it[1] };
     });
-    // аурухана
     var hx = W - panelW + 8, hw = panelW - 24;
     var hg = svgEl("g", null, s);
     sc.hosp = hg;
-    var roofY = 54, bodyY = 84, bodyH = 230;
+    var roofY = 54, bodyY = 84, bodyH = 250;
     svgEl("path", { d: "M" + (hx - 6) + " " + bodyY + " L" + (hx + hw / 2) + " " + roofY + " L" + (hx + hw + 6) + " " + bodyY + " Z", fill: "#dbe6f0", stroke: "#3e4852", "stroke-width": 2.5, "stroke-linejoin": "round" }, hg);
     svgEl("rect", { class: "hosp-wall", x: hx, y: bodyY, width: hw, height: bodyH, rx: 6, fill: "#ffffff", stroke: "#3e4852", "stroke-width": 2.5 }, hg);
     var cx = hx + hw / 2;
@@ -2294,19 +2425,18 @@
     svgEl("path", { d: "M" + (cx - 4) + " 16 h8 v7 h7 v8 h-7 v7 h-8 v-7 h-7 v-8 h7 Z", fill: "#e30613" }, hg);
     var title = svgEl("text", { x: cx, y: bodyY + 18 + 6 * k, "text-anchor": "middle", "font-size": 12 * k, "font-weight": 700, fill: "#2f3943", "font-family": "Gilroy, system-ui, sans-serif" }, hg);
     title.textContent = "Аурухана";
-    // төсектердің толуы: тік шкала
     var gX = hx + 18, gY = bodyY + 34 + 6 * k, gW = 34, gH = bodyH - (34 + 6 * k) - 18;
     sc.gauge = { x: gX, y: gY, w: gW, h: gH };
     svgEl("rect", { x: gX, y: gY, width: gW, height: gH, rx: 8, fill: "#eef3f7", stroke: "#3e4852", "stroke-width": 1.8 }, hg);
     sc.gaugeFill = svgEl("rect", { x: gX + 3, y: gY + gH - 3, width: gW - 6, height: 0, rx: 5, fill: "#1f9d55" }, hg);
     svgEl("line", { x1: gX - 6, x2: gX + gW + 6, y1: gY + 3, y2: gY + 3, stroke: "#c0392b", "stroke-width": 2, "stroke-dasharray": "5 4" }, hg);
-    var tx0 = gX + gW + 12;
-    var fsH = 12 * (wide ? 1.3 : 1.35);
-    sc.hPct = svgEl("text", { x: tx0, y: gY + 30 * (wide ? 1.3 : 1.35), "font-size": fsH * 2, "font-weight": 700, fill: "#0a0a0a", "font-family": "'Bebas Neue', Gilroy, sans-serif" }, hg);
-    sc.hLbl = svgEl("text", { x: tx0, y: gY + 52 * (wide ? 1.3 : 1.35), "font-size": fsH, fill: "#4d4d4d", "font-family": "Gilroy, system-ui, sans-serif" }, hg);
+    var tx0 = gX + gW + 12, m = wide ? 1.3 : 1.35;
+    var fsH = 12 * m;
+    sc.hPct = svgEl("text", { x: tx0, y: gY + 30 * m, "font-size": fsH * 2, "font-weight": 700, fill: "#10243a", "font-family": "'Bebas Neue', Gilroy, sans-serif" }, hg);
+    sc.hLbl = svgEl("text", { x: tx0, y: gY + 52 * m, "font-size": fsH, fill: "#5a6f86", "font-family": "Gilroy, system-ui, sans-serif" }, hg);
     sc.hLbl.textContent = "толды";
-    sc.hNeed = svgEl("text", { x: tx0, y: gY + gH - 34 * (wide ? 1.3 : 1.35), "font-size": fsH, "font-weight": 700, fill: "#0a0a0a", "font-family": "Gilroy, system-ui, sans-serif" }, hg);
-    sc.hBeds = svgEl("text", { x: tx0, y: gY + gH - 14 * (wide ? 1.3 : 1.35), "font-size": fsH, fill: "#4d4d4d", "font-family": "Gilroy, system-ui, sans-serif" }, hg);
+    sc.hNeed = svgEl("text", { x: tx0, y: gY + gH - 34 * m, "font-size": fsH, "font-weight": 700, fill: "#10243a", "font-family": "Gilroy, system-ui, sans-serif" }, hg);
+    sc.hBeds = svgEl("text", { x: tx0, y: gY + gH - 14 * m, "font-size": fsH, fill: "#5a6f86", "font-family": "Gilroy, system-ui, sans-serif" }, hg);
     sc.dayText = svgEl("text", { x: hx + hw, y: bodyY + bodyH + 26, "text-anchor": "end", "font-size": fsH, "font-weight": 700, fill: "#2f3943", "font-family": "Gilroy, system-ui, sans-serif" }, s);
     sc.H = H;
   }
@@ -2317,34 +2447,31 @@
     sc.dirty = false;
     sc.lastT = t;
     var f = st.full, p = st.p, N = f.N;
-    var S = interp(f.t, f.S, t), I = interp(f.t, f.I, t), R = interp(f.t, f.R, t), D = interp(f.t, f.D, t);
-    // нүктелер саны: аз болса да кемінде біреуі көрінеді
-    var nD = D >= 0.5 ? Math.max(1, Math.round(EP_DOTS * D / N)) : 0;
-    var nI = I >= 0.5 ? Math.max(1, Math.round(EP_DOTS * I / N)) : 0;
-    var nR = R >= 0.5 ? Math.max(R / N > 0.002 ? 1 : 0, Math.round(EP_DOTS * R / N)) : 0;
-    var total = nD + nI + nR;
-    if (total > EP_DOTS) { nR = Math.max(0, nR - (total - EP_DOTS)); }
+    var v = { S: interp(f.t, f.S, t), E: interp(f.t, f.E, t), I: interp(f.t, f.I, t), R: interp(f.t, f.R, t), D: interp(f.t, f.D, t) };
+    function dots(x, minShow) { return x >= 0.5 ? Math.max(minShow, Math.round(EP_DOTS * x / N)) : 0; }
+    var nD = dots(v.D, 1), nR = dots(v.R, v.R / N > 0.002 ? 1 : 0), nI = dots(v.I, 1), nE = dots(v.E, 1);
+    var total = nD + nR + nI + nE;
+    if (total > EP_DOTS) nR = Math.max(0, nR - (total - EP_DOTS));
     for (var i = 0; i < EP_DOTS; i++) {
-      var idx = epOrder[i], col;
+      var col;
       if (i < nD) col = EP_COL.D;
       else if (i < nD + nR) col = EP_COL.R;
       else if (i < nD + nR + nI) col = EP_COL.I;
+      else if (i < nD + nR + nI + nE) col = EP_COL.E;
       else col = EP_COL.S;
-      sc.people[idx].setAttribute("fill", col);
+      sc.people[epOrder[i]].setAttribute("fill", col);
     }
-    var vals = { S: S, I: I, R: R, D: D };
     Object.keys(sc.legend).forEach(function (key) {
-      var L = sc.legend[key];
-      var v = vals[key];
-      L.el.textContent = L.name + ": " + (v >= 1e4 ? fmt(v / 1000, 1) + " мың" : fmt(Math.round(v), 0));
+      var L = sc.legend[key], x = v[key];
+      L.el.textContent = L.name + ": " + (x >= 1e4 ? fmt(x / 1000, 1) + " мың" : fmt(Math.round(x), 0));
     });
-    var need = p.h / 100 * I, ratio = need / p.B;
+    var need = p.h / 100 * v.I, ratio = need / p.B;
     var g = sc.gauge, fillH = (g.h - 6) * Math.min(ratio, 1);
     sc.gaugeFill.setAttribute("y", (g.y + g.h - 3 - fillH).toFixed(1));
     sc.gaugeFill.setAttribute("height", fillH.toFixed(1));
     sc.gaugeFill.setAttribute("fill", ratio > 1 ? "#e30613" : ratio >= 0.7 ? "#f0b400" : "#1f9d55");
     sc.hPct.textContent = fmt(ratio * 100, 0) + " %";
-    sc.hPct.setAttribute("fill", ratio > 1 ? "#c0392b" : "#0a0a0a");
+    sc.hPct.setAttribute("fill", ratio > 1 ? "#c0392b" : "#10243a");
     sc.hNeed.textContent = "Қажет: " + fmtPeople(need);
     sc.hBeds.textContent = "Төсек: " + fmtPeople(p.B);
     sc.hosp.classList.toggle("hosp-alarm", ratio > 1);
@@ -2353,39 +2480,41 @@
 
   var epiPage = createPage({
     id: "epidemic",
-    sceneTitle: "Қаладағы індет",
-    sceneSub: "Әр белгі — қала халқының 1/200 бөлігі. Уақыт жүгірткісін жылжытып, індеттің таралуын және аурухананың толуын көріңіз.",
+    sceneTitle: "Елді мекендегі індет",
+    sceneSub: "Әр белгі — халықтың 1/200 бөлігі: осал (S), инкубациялық кезеңдегі (E), ауырған (I), сауыққан (R), қайтыс болған (D). Уақыт жүгірткісін жылжытып, індеттің таралуын көріңіз.",
     sceneClass: "city",
-    sceneH: 350,
+    sceneH: 380,
     tUnit: "тәулік",
     riskCaption: "Қауіп деңгейі (120 тәулікке болжам)",
     stats: [
-      { k: "Шыңдағы төсек қажеттілігі", u: "төсек" },
+      { k: "Шыңдағы ауырғандар саны", u: "адам" },
       { k: "Шыңға жету уақыты", u: "тәулік" },
-      { k: "Ауырып шығатындар (120 тәулік)", u: "% халық" }
+      { k: "Кіші параметр ε = μ/γ", u: "өлшемсіз" }
     ],
-    chartTitle: "120 тәулікке аурухана төсегі қажеттілігінің графигі",
-    chartSub: "Толық модель мен нөлінші жуықтаудың (ε = 0) салыстыруы. Тік сызық — уақыт жүгірткісінің орны.",
-    modelSub: "Платформа індет динамикасының SIR дифференциалдық теңдеулер жүйесін сандық әдіспен шешеді.",
+    chartTitle: "Ауырғандар саны I(t)",
+    chartSub: "Слайдтағыдай: карантинсіз (q = 0) және ағымдағы карантинмен; сонымен қатар нөлінші жуықтау (μ = 0). Тік сызық — уақыт жүгірткісінің орны.",
+    modelSub: "Платформа індет динамикасының SEIRD дифференциалдық теңдеулер жүйесін Рунге–Кутта әдісімен сандық түрде шешеді.",
     modelHTML:
-      '<div class="block"><h3>1. SIR моделі және кіші параметр</h3>' +
-        '<div class="formula"><span class="tex" data-display="1">\\begin{aligned} \\frac{dS}{dt} &amp;= -\\beta\\,(1-q)\\,\\frac{S\\,I}{N} \\\\ \\frac{dI}{dt} &amp;= \\beta\\,(1-q)\\,\\frac{S\\,I}{N} - \\gamma\\,I - \\varepsilon\\,I \\\\ \\frac{dR}{dt} &amp;= \\gamma\\,I, \\qquad \\frac{dD}{dt} = \\varepsilon\\,I \\end{aligned}</span></div>' +
-        '<ul><li><span class="tex">S</span> — сау (жұқтыруы мүмкін), <span class="tex">I</span> — ауырып жүргендер, <span class="tex">R</span> — жазылғандар;</li>' +
-        '<li><span class="tex">q</span> — карантин байланыстарды қаншалықты азайтады;</li>' +
-        '<li><span class="tex">\\varepsilon I</span> — өлім-жітім: әлсіз, бірақ маңызды әсер.</li></ul></div>' +
+      '<div class="block"><h3>1. SEIRD моделі</h3>' +
+        '<div class="formula"><span class="tex" data-display="1">\\begin{aligned} \\frac{dS}{dt} &amp;= -\\beta\\,\\frac{S\\,I}{N}\\,(1-q) \\\\ \\frac{dE}{dt} &amp;= \\beta\\,\\frac{S\\,I}{N}\\,(1-q) - \\sigma E \\\\ \\frac{dI}{dt} &amp;= \\sigma E - \\gamma I - \\mu I \\\\ \\frac{dR}{dt} &amp;= \\gamma I, \\qquad \\frac{dD}{dt} = \\mu I \\end{aligned}</span></div>' +
+        '<ul><li><span class="tex">S</span> — осал адамдар: жұққан сайын азаяды;</li>' +
+        '<li><span class="tex">E</span> — жұқтырғандар (инкубациялық кезең);</li>' +
+        '<li><span class="tex">I</span> — ауырғандар: сауығады (<span class="tex">\\gamma</span>) немесе қайтыс болады (<span class="tex">\\mu</span>);</li>' +
+        '<li><span class="tex">R</span> — сауыққандар, <span class="tex">D</span> — қайтыс болғандар.</li></ul></div>' +
       '<div class="block"><h3>2. Параметрлер</h3>' +
-        '<div class="formula"><span class="tex" data-display="1">\\gamma = \\frac{1}{\\tau}, \\qquad \\beta = R_0\\,\\gamma, \\qquad R = R_0\\,(1-q)</span></div>' +
-        '<p><span class="tex">R</span> — тиімді репродукция саны. <span class="tex">R &gt; 1</span> болса, індет өршиді; <span class="tex">R &lt; 1</span> болса, өшеді.</p>' +
-        '<div class="formula"><span class="tex" data-display="1">H(t) = h\\cdot I(t)</span></div>' +
-        '<p><span class="tex">H</span> — аурухана төсегін қажет ететін науқастар саны.</p></div>' +
+        '<p><span class="tex">\\beta</span> — жұқтыру жылдамдығы, <span class="tex">q</span> — карантин коэффициенті, <span class="tex">\\sigma</span> — инкубациядан ауруға өту, <span class="tex">\\gamma</span> — сауығу, <span class="tex">\\mu</span> — өлім-жітім.</p>' +
+        '<p>Слайдтағы үлгі: <span class="tex">N = 10\\,000</span>, <span class="tex">\\beta = 0{,}5</span>, <span class="tex">\\sigma = 0{,}2</span>, <span class="tex">\\gamma = 0{,}1</span>, <span class="tex">\\mu = 0{,}005</span> (1/тәулік).</p>' +
+        '<div class="formula"><span class="tex" data-display="1">R = \\frac{\\beta\\,(1-q)}{\\gamma + \\mu}</span></div>' +
+        '<p><span class="tex">R &gt; 1</span> болса, індет өршиді; <span class="tex">R &lt; 1</span> болса, өшеді.</p></div>' +
       '<div class="block"><h3>3. Кіші параметр ε</h3>' +
-        '<p>Өлім-жітім коэффициенті жазылу жылдамдығымен салыстырғанда өте аз: <span class="tex">\\varepsilon \\ll \\gamma</span>. Шешімді қатар түрінде іздейміз:</p>' +
-        '<div class="formula"><span class="tex" data-display="1">I(t) = I^{(0)}(t) + \\varepsilon\\,I^{(1)}(t) + O(\\varepsilon^2)</span></div>' +
-        '<p><b>Нөлінші жуықтау</b> (ε = 0) — классикалық SIR моделі. Онда шыңдағы науқастар саны:</p>' +
-        '<div class="formula"><span class="tex" data-display="1">I^{(0)}_{\\max} \\approx N\\left(1 - \\frac{1 + \\ln R}{R}\\right)</span></div></div>' +
+        '<div class="formula"><span class="tex" data-display="1">\\varepsilon = \\frac{\\mu}{\\gamma} \\ll 1</span></div>' +
+        '<p>Өлім-жітім сауығу жылдамдығымен салыстырғанда өте аз. Шешімді қатар түрінде іздейміз:</p>' +
+        '<div class="formula"><span class="tex" data-display="1">I(t) = I_0(t) + \\varepsilon\\,I_1(t) + O(\\varepsilon^2)</span></div>' +
+        '<p><b>Нөлінші жуықтау</b> (<span class="tex">\\mu = 0</span>) — SEIR моделі. Графиктегі айырмашылық — кіші параметрдің үлесі.</p></div>' +
       '<div class="block"><h3>4. Сандық шешу және қауіп деңгейі</h3>' +
-        '<p>Жүйе 4-ші ретті Рунге–Кутта әдісімен <span class="tex">h = 0{,}1</span> тәулік қадаммен 0-ден 120 тәулікке дейін шешіледі.</p>' +
-        '<ul><li><b>ҚАУІП:</b> <span class="tex">H_{\\max} &gt; B</span> — төсек жетпейді;</li>' +
+        '<div class="formula"><span class="tex" data-display="1">y_{n+1} = y_n + \\frac{h}{6}\\left(k_1 + 2k_2 + 2k_3 + k_4\\right), \\qquad h = 0{,}1\\ \\text{тәулік}</span></div>' +
+        '<p>Аурухана жүктемесі: <span class="tex">H(t) = h\\cdot I(t)</span>, мұндағы <span class="tex">h</span> — ауруханаға түсетіндер үлесі, <span class="tex">B</span> — төсектер саны.</p>' +
+        '<ul><li><b>ҚАУІП:</b> <span class="tex">H_{\\max} &gt; B</span>;</li>' +
         '<li><b>НАЗАР АУДАРЫҢЫЗ:</b> <span class="tex">0{,}7\\,B \\le H_{\\max} \\le B</span>;</li>' +
         '<li><b>ҚАЛЫПТЫ:</b> <span class="tex">H_{\\max} &lt; 0{,}7\\,B</span>.</li></ul></div>',
     fields: EPI_FIELDS,
@@ -2395,34 +2524,264 @@
     sceneSetup: epiSceneSetup,
     sceneDraw: epiSceneDraw,
     chart: {
-      yTitle: "Төсек қажеттілігі, адам",
+      yTitle: "Ауырғандар саны, адам",
       yTick: function (v) { return fmt(v, 0); },
       yTooltip: function (v) { return fmt(Math.round(v), 0) + " адам"; },
       datasets: [
         { label: "Толық модель", data: [], borderColor: "#0b4f8a", borderWidth: 3.5, pointRadius: 0, fill: false, order: 1 },
-        { label: "Нөлінші жуықтау (ε = 0)", data: [], borderColor: "#1aa6a6", borderWidth: 2, borderDash: [7, 5], pointRadius: 0, fill: false, order: 2 },
-        { label: "Аурухана төсектері", data: [], borderColor: "#c0392b", borderWidth: 1.8, borderDash: [5, 5], pointRadius: 0, fill: false, order: 3 },
+        { label: "Нөлінші жуықтау (μ = 0)", data: [], borderColor: "#1aa6a6", borderWidth: 2, borderDash: [7, 5], pointRadius: 0, fill: false, order: 2 },
+        { label: "Карантинсіз (q = 0)", data: [], borderColor: "#f26b4f", borderWidth: 2.5, pointRadius: 0, fill: false, order: 3 },
+        { label: "Төсек шегі (B/h)", data: [], borderColor: "#c0392b", borderWidth: 1.8, borderDash: [5, 5], pointRadius: 0, fill: false, order: 4 },
         { label: "Төсек жетпей қалатын сәт", data: [], showLine: false, pointRadius: 8, pointHoverRadius: 10, pointBackgroundColor: "#ffffff", pointBorderColor: "#c0392b", pointBorderWidth: 3, borderColor: "#c0392b", backgroundColor: "#ffffff", order: 0 }
       ],
       fill: function (ds, full, zero, p, r) {
-        var xy = function (sim) { var out = []; for (var i = 0; i < sim.t.length; i += 2) out.push({ x: sim.t[i], y: sim.y[i] }); return out; };
+        var xy = function (sim) { var out = []; for (var i = 0; i < sim.t.length; i += 2) out.push({ x: sim.t[i], y: sim.I[i] }); return out; };
         ds[0].data = xy(full);
         ds[1].data = xy(zero);
-        ds[2].data = [{ x: 0, y: p.B }, { x: EP_T, y: p.B }];
-        ds[3].data = r.t1 !== null ? [{ x: r.t1, y: p.B }] : [];
+        ds[2].data = p.q > 0 ? xy(epiNoQuarantine(p)) : [];
+        var lim = p.B / (p.h / 100);
+        ds[3].data = [{ x: 0, y: lim }, { x: EP_T, y: lim }];
+        ds[4].data = r.t1 !== null ? [{ x: r.t1, y: lim }] : [];
       }
     }
   });
 
   /* =========================================================
-     4. Беттер арасында ауысу (#water, #pollution, #epidemic)
+     4. Көл көлемі: тұрақтылық теңдеуі (слайд: 10, 11)
+        dV/dt = I₀ − kV,  V(t) = I₀/k + (V₀ − I₀/k)·e^(−kt),  k = E/V₀
      ========================================================= */
-  var PAGES = { pollution: polPage, epidemic: epiPage };
+  var LK_T = 30;
+  function lakeK(p) { return p.V0 > 0 ? p.E / p.V0 : 0; }
+  function lakeSimulate(p, useEps) {
+    var k = lakeK(p), n = 300, ts = [], ys = [];
+    for (var i = 0; i <= n; i++) {
+      var t = LK_T * i / n, v;
+      if (useEps) v = k > 0 ? p.I0 / k + (p.V0 - p.I0 / k) * Math.exp(-k * t) : p.V0 + p.I0 * t;
+      else v = p.V0 + p.I0 * t - k * (p.V0 * t + p.I0 * t * t / 2);   // бірінші жуықтау: V⁽⁰⁾ + εV⁽¹⁾
+      ts.push(t); ys.push(v);
+    }
+    return { t: ts, y: ys, T: LK_T, k: k, Vstar: k > 0 ? p.I0 / k : Infinity };
+  }
+  function lakeAnalyze(full, approx, p) {
+    var r = { level: "ok", t1: null };
+    var V10 = interp(full.t, full.y, 10);
+    if (p.V0 < p.Vcr) { r.t1 = 0; r.level = "bad"; }
+    else {
+      for (var i = 0; i < full.y.length - 1; i++) {
+        if (full.y[i] >= p.Vcr && full.y[i + 1] < p.Vcr) {
+          r.t1 = full.t[i] + (full.t[i + 1] - full.t[i]) * (full.y[i] - p.Vcr) / (full.y[i] - full.y[i + 1]);
+          break;
+        }
+      }
+      if (r.t1 !== null) r.level = r.t1 < 10 ? "bad" : "warn";
+    }
+    var dv = V10 - p.V0;
+    if (r.t1 === 0) r.text = "Көлем қазірдің өзінде қауіпті деңгейден төмен (V₀ = " + fmt(p.V0) + " < " + fmt(p.Vcr) + " км³).";
+    else if (r.t1 !== null) r.text = "Көлем " + fmt(r.t1, 1) + " жылда қауіпті деңгейден (" + fmt(p.Vcr) + " км³) төмен түседі. 10 жылдан кейін: " + fmt(V10) + " км³ (" + fmtSigned(dv) + " км³, " + fmtSigned(dv / p.V0 * 100, 0) + " %).";
+    else r.text = LK_T + " жыл ішінде көлем қауіпті деңгейден төмен түспейді. 10 жылдан кейін: " + fmt(V10) + " км³ (" + fmtSigned(dv) + " км³).";
+    r.note = isFinite(full.Vstar) && full.Vstar < p.Vcr && r.level !== "bad" ? "Ескерту: тепе-теңдік деңгейі V* = " + fmt(full.Vstar, 2) + " км³ қауіпті деңгейден төмен." : null;
+    r.stats = [fmt(V10, 1), isFinite(full.Vstar) ? fmt(full.Vstar, 2) : "∞", fmt(full.k, 4)];
+    var e1 = Math.abs(interp(approx.t, approx.y, 1) - interp(full.t, full.y, 1));
+    var e10 = Math.abs(interp(approx.t, approx.y, 10) - V10);
+    r.eps = "Кіші параметрдің әсері: k = " + fmt(full.k, 4) + " 1/жыл. Бірінші жуықтау V₀ + I₀t − k(V₀t + I₀t²/2) алғашқы жылдары дәл: 1 жылда қателігі " +
+      fmt(e1, 2) + " км³, ал 10 жылда " + fmt(e10, 1) + " км³ (kt = " + fmt(full.k * 10, 2) + "). Жуық шешім тек kt ≪ 1 болғанда дәл.";
+    return r;
+  }
+
+  var LK_FIELDS = [
+    { key: "V0",  name: "Бастапқы көлем",               sym: "V₀",  unit: "км³",     min: 10, max: 200, step: 0.1, def: 106,  hint: "Көлдегі судың қазіргі көлемі" },
+    { key: "I0",  name: "Өзендерден келетін су",        sym: "I₀",  unit: "км³/жыл", min: 0,  max: 40,  step: 0.1, def: 15.1, hint: "Көлге құятын өзендердің жылдық ағыны (Іле өзенінің үлесі 11,8 км³/жыл)" },
+    { key: "E",   name: "Булану көлемі",                sym: "E",   unit: "км³/жыл", min: 0,  max: 40,  step: 0.1, def: 17.2, hint: "Бастапқы жылдық булану: k = E/V₀" },
+    { key: "Vcr", name: "Қауіпті деңгей",               sym: "Vкр", unit: "км³",     min: 5,  max: 200, step: 0.5, def: 95,   hint: "Экожүйеге қауіпті деп саналатын ең аз көлем" }
+  ];
+  var LK_SCENARIOS = [
+    { name: "Балқаш: слайдтағы есеп",     desc: "V₀ = 106 км³, I₀ = 15,1, E = 17,2",      vals: { V0: 106, I0: 15.1, E: 17.2, Vcr: 95 } },
+    { name: "Іле ағыны 30 %-ға азайса",   desc: "I₀ = 15,1 − 0,3·11,8 ≈ 11,6 км³/жыл",    vals: { V0: 106, I0: 11.6, E: 17.2, Vcr: 95 } },
+    { name: "Климат жылынса",             desc: "Булану 15 %-ға артады: E ≈ 19,8",        vals: { V0: 106, I0: 15.1, E: 19.8, Vcr: 95 } },
+    { name: "Ылғалды жылдар",             desc: "Ағын көбейді: I₀ = 17,5 км³/жыл",        vals: { V0: 106, I0: 17.5, E: 17.2, Vcr: 95 } }
+  ];
+
+  function lakeSceneSetup(sc) {
+    var s = sc.svg, W = sc.W, H = 340, k = sc.k;
+    sc.yTop = 92; sc.yBot = 300; sc.H = H;
+    var defs = svgEl("defs", null, s);
+    var sky = svgEl("linearGradient", { id: "lkSky", x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
+    svgEl("stop", { offset: "0%", "stop-color": "#dff1fb" }, sky);
+    svgEl("stop", { offset: "100%", "stop-color": "#f4fbff" }, sky);
+    var wg = svgEl("linearGradient", { id: "lkWater", x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
+    sc.wTop = svgEl("stop", { offset: "0%", style: "stop-color:#4fb3e8; transition: stop-color .6s" }, wg);
+    sc.wBot = svgEl("stop", { offset: "100%", style: "stop-color:#0b4f8a; transition: stop-color .6s" }, wg);
+    var cp = svgEl("clipPath", { id: "lkClip" }, defs);
+    var basin = "60,80 190,306 " + (W - 190) + ",306 " + (W - 60) + ",80";
+    svgEl("polygon", { points: basin }, cp);
+    svgEl("rect", { x: 0, y: 0, width: W, height: H, fill: "url(#lkSky)" }, s);
+    // күн және булану
+    var sx = Math.round(W * 0.5), sun = svgEl("g", null, s);
+    svgEl("circle", { cx: sx, cy: 40, r: 20, fill: "#ffe08a", opacity: ".9" }, sun);
+    sc.evap = [];
+    for (var i = 0; i < 5; i++) {
+      var ex = 230 + i * (W - 460) / 4;
+      sc.evap.push(svgEl("path", { class: "evap", d: "M0 0 q 6 -8 0 -16 q -6 -8 0 -16", fill: "none", stroke: "rgba(42,159,214,.55)", "stroke-width": 2.5, "stroke-linecap": "round", "data-x": ex }, s));
+    }
+    svgEl("path", { d: "M0 76 L60 80 L190 306 L" + (W - 190) + " 306 L" + (W - 60) + " 80 L" + W + " 76 L" + W + " " + H + " L0 " + H + " Z", fill: "#c9b48c" }, s);
+    var wgp = svgEl("g", { "clip-path": "url(#lkClip)" }, s);
+    sc.water = svgEl("path", { d: "", fill: "url(#lkWater)" }, wgp);
+    sc.shine = svgEl("path", { d: "", fill: "none", stroke: "rgba(255,255,255,.55)", "stroke-width": 2 }, wgp);
+    svgEl("path", { d: "M0 76 L60 80 L190 306", fill: "none", stroke: "#7a6545", "stroke-width": 2 }, s);
+    svgEl("path", { d: "M" + W + " 76 L" + (W - 60) + " 80 L" + (W - 190) + " 306", fill: "none", stroke: "#7a6545", "stroke-width": 2 }, s);
+    svgEl("rect", { x: 0, y: 306, width: W, height: H - 306, fill: "#8c7552" }, s);
+    // Іле өзені (сол жақтан құяды)
+    svgEl("path", { d: "M0 62 Q 40 58 70 74 L 74 82 Q 40 70 0 72 Z", fill: "#5fb6e3" }, s);
+    var rl = svgEl("text", { x: 8, y: 50, "font-size": 12 * k, "font-weight": 700, fill: "#0b4f8a", "font-family": "Gilroy, system-ui, sans-serif" }, s);
+    rl.textContent = "Іле → I₀";
+    // деңгей сызықтары
+    function lineG(color, label, below) {
+      var g = svgEl("g", null, s);
+      svgEl("line", { x1: 40, x2: W - 40, y1: 0, y2: 0, stroke: color, "stroke-width": 2, "stroke-dasharray": "8 6" }, g);
+      var lg = svgEl("g", { transform: "translate(" + (W - 46) + ",0) scale(" + k + ")" }, g);
+      var rect = svgEl("rect", { x: -150, y: below ? 4 : -23, rx: 6, ry: 6, width: 150, height: 19, fill: "rgba(255,255,255,.9)" }, lg);
+      var tx = svgEl("text", { x: -8, y: below ? 18 : -9, "text-anchor": "end", "font-size": 12, "font-weight": 700, fill: color, "font-family": "Gilroy, system-ui, sans-serif" }, lg);
+      tx.textContent = label;
+      return { g: g, rect: rect, tx: tx };
+    }
+    sc.lStar = lineG("#0f7f7f", "Тепе-теңдік V*", false);
+    sc.lCr = lineG("#c0392b", "Қауіпті деңгей", true);
+    var bg = svgEl("g", null, s);
+    sc.badgeRect = svgEl("rect", { x: 0, y: 0, rx: 9, ry: 9, width: 170, height: 44, fill: "rgba(11,61,107,.9)" }, bg);
+    sc.badgeT = svgEl("text", { x: 12, y: 17, "font-size": 11.5, fill: "#cfe6f7", "font-family": "Gilroy, system-ui, sans-serif" }, bg);
+    sc.badgeV = svgEl("text", { x: 12, y: 35, "font-size": 15, "font-weight": 700, fill: "#ffffff", "font-family": "Gilroy, system-ui, sans-serif" }, bg);
+    sc.badge = bg;
+    sc.badgeK = W >= 1100 ? 1.4 : 1.35;
+    sc.phase = 0; sc.shownY = null; sc.evT = 0;
+  }
+  function lakeSceneDraw(sc, st, dt) {
+    var p = st.p, f = st.full;
+    var V = interp(f.t, f.y, st.t);
+    var lo = Infinity, hi = -Infinity;
+    f.y.forEach(function (v) { lo = Math.min(lo, v); hi = Math.max(hi, v); });
+    [p.Vcr, isFinite(f.Vstar) ? f.Vstar : p.V0, p.V0].forEach(function (v) { lo = Math.min(lo, v); hi = Math.max(hi, v); });
+    var span = Math.max(hi - lo, 1);
+    var vLo = lo - span * 0.9, vHi = hi + span * 0.12;
+    function yOf(v) { return sc.yBot - (v - vLo) / (vHi - vLo) * (sc.yBot - sc.yTop); }
+    var target = yOf(V);
+    if (sc.shownY === null) sc.shownY = target;
+    sc.shownY += (target - sc.shownY) * (1 - Math.pow(0.0005, dt));
+    sc.phase += dt * 1.4;
+    var y = sc.shownY, d = "M 0 " + y.toFixed(1), d2 = "";
+    for (var x = 10; x <= sc.W; x += 10) {
+      var yy = y + Math.sin(x / 55 + sc.phase) * 2.5 + Math.sin(x / 21 - sc.phase * 1.4) * 1.1;
+      d += " L " + x + " " + yy.toFixed(1);
+      d2 += (x === 10 ? "M " : " L ") + x + " " + (yy + 4).toFixed(1);
+    }
+    d += " L " + sc.W + " " + sc.H + " L 0 " + sc.H + " Z";
+    sc.water.setAttribute("d", d);
+    sc.shine.setAttribute("d", d2);
+    var lvl = V < p.Vcr ? "bad" : V < p.Vcr + 0.15 * Math.max(p.V0 - p.Vcr, 1) ? "warn" : "ok";
+    var COL = { ok: ["#4fb3e8", "#0b4f8a"], warn: ["#f5cf5a", "#c98a0b"], bad: ["#f07a63", "#b3261e"] };
+    if (sc.lvl !== lvl) { sc.lvl = lvl; sc.wTop.style.stopColor = COL[lvl][0]; sc.wBot.style.stopColor = COL[lvl][1]; }
+    sc.lStar.g.style.display = isFinite(f.Vstar) && f.Vstar > vLo && f.Vstar < vHi ? "" : "none";
+    if (isFinite(f.Vstar)) sc.lStar.g.setAttribute("transform", "translate(0," + yOf(f.Vstar).toFixed(1) + ")");
+    sc.lCr.g.setAttribute("transform", "translate(0," + yOf(p.Vcr).toFixed(1) + ")");
+    [sc.lStar, sc.lCr].forEach(function (L) { try { L.rect.setAttribute("width", Math.ceil(L.tx.getComputedTextLength() + 16)); L.rect.setAttribute("x", -Math.ceil(L.tx.getComputedTextLength() + 16)); } catch (e) { /* жасырын */ } });
+    // булану: судың бетінен көтерілетін толқындар
+    sc.evT = (sc.evT + dt * (0.25 + f.k)) % 1;
+    sc.evap.forEach(function (e, i) {
+      var ph = (sc.evT + i * 0.2) % 1;
+      e.setAttribute("transform", "translate(" + e.getAttribute("data-x") + "," + (y - 6 - ph * 50).toFixed(1) + ")");
+      e.setAttribute("opacity", (Math.sin(ph * Math.PI) * 0.9).toFixed(2));
+    });
+    sc.badgeT.textContent = fmt(st.t, 1) + "-жыл · болжам";
+    sc.badgeV.textContent = "V = " + fmt(V, 1) + " км³";
+    var w = 170;
+    try { w = Math.ceil(Math.max(sc.badgeT.getComputedTextLength(), sc.badgeV.getComputedTextLength()) + 24); } catch (e) { /* жасырын */ }
+    if (w > 24) sc.badgeRect.setAttribute("width", w);
+    var by = clamp(y - 44 * sc.badgeK - 14, 4, sc.H - 44 * sc.badgeK - 4);
+    sc.badge.setAttribute("transform", "translate(" + Math.round(sc.W * 0.5 - w * sc.badgeK / 2) + "," + by.toFixed(1) + ") scale(" + sc.badgeK + ")");
+  }
+
+  var lakePage = createPage({
+    id: "lake",
+    sceneTitle: "Көл көлемінің өзгерісі",
+    sceneSub: "Көлге өзендер құяды (I₀), ал су буланады (kV). Уақыт жүгірткісімен көлдің бірнеше жылдан кейінгі көлемін көріңіз.",
+    sceneClass: "lake",
+    sceneH: 340,
+    tUnit: "жыл",
+    riskCaption: "Қауіп деңгейі (30 жылға болжам)",
+    stats: [
+      { k: "10 жылдан кейінгі көлем", u: "км³" },
+      { k: "Тепе-теңдік деңгейі V* = I₀/k", u: "км³" },
+      { k: "Кіші параметр k = E/V₀", u: "1/жыл" }
+    ],
+    chartTitle: "30 жылға көл көлемінің графигі",
+    chartSub: "Аналитикалық шешім, тепе-теңдік деңгейі және бірінші жуықтаудың (ε¹) салыстыруы. Тік сызық — уақыт жүгірткісінің орны.",
+    modelSub: "Платформа көл көлемінің бірінші ретті сызықтық дифференциалдық теңдеуін аналитикалық түрде шешеді.",
+    modelHTML:
+      '<div class="block"><h3>1. Көл көлемінің жалпы теңдеуі</h3>' +
+        '<div class="formula"><span class="tex" data-display="1">\\frac{dV}{dt} = I(t) - Q(t) - E(V,t)</span></div>' +
+        '<p><span class="tex">I</span> — өзендерден келетін су, <span class="tex">Q</span> — көлден ағып кету, <span class="tex">E</span> — булану.</p>' +
+        '<div class="formula"><span class="tex" data-display="1">I(t) = I_0, \\quad Q = 0, \\quad E(V) = kV</span></div>' +
+        '<p>Көл тұйық, булану көлемге пропорционал, <span class="tex">k</span> — булану коэффициенті (кіші параметр).</p></div>' +
+      '<div class="block"><h3>2. Тұрақтылық теңдеуі және шешімі</h3>' +
+        '<div class="formula"><span class="tex" data-display="1">\\frac{dV}{dt} = I_0 - kV</span></div>' +
+        '<div class="formula"><span class="tex" data-display="1">V(t) = \\frac{I_0}{k} + \\left(V_0 - \\frac{I_0}{k}\\right)e^{-kt}</span></div>' +
+        '<p>Тепе-теңдік деңгейі (<span class="tex">t \\to \\infty</span>): <span class="tex">V^{*} = I_0/k</span> — көлем осы деңгейге ұмтылады.</p></div>' +
+      '<div class="block"><h3>3. Балқаш көлі (модельдік есеп)</h3>' +
+        '<div class="formula"><span class="tex" data-display="1">k = \\frac{E}{V_0} = \\frac{17{,}2}{106} \\approx 0{,}1623, \\qquad \\frac{I_0}{k} = \\frac{15{,}1}{0{,}1623} \\approx 93{,}04</span></div>' +
+        '<div class="formula"><span class="tex" data-display="1">V(10) = 93{,}04 + 12{,}96\\,e^{-1{,}623} \\approx 95{,}6\\ \\text{км}^3</span></div>' +
+        '<p>10 жылда көлем 106 → 95,6 км³ (−10,4 км³, ≈ −10 %). Іле өзенінен келетін су азайса (I₀ азайса) немесе климат жылынып булану артса (k өссе), модель көлдің жаңа, төмен деңгейге қанша уақытта жететінін есептейді.</p></div>' +
+      '<div class="block"><h3>4. Кіші параметр және жуық шешім</h3>' +
+        '<div class="formula"><span class="tex" data-display="1">V(t) = V^{(0)}(t) + k\\,V^{(1)}(t) + O(k^2)</span></div>' +
+        '<div class="formula"><span class="tex" data-display="1">V^{(0)} = V_0 + I_0 t, \\qquad V^{(1)} = -\\left(V_0 t + \\frac{I_0 t^2}{2}\\right)</span></div>' +
+        '<p>Жуық шешім тек <span class="tex">kt \\ll 1</span> болғанда дәл: графикте ол алғашқы жылдары аналитикалық шешіммен сәйкес келеді, кейін алшақтайды.</p>' +
+        '<ul><li><b>ҚАУІП:</b> көлем 10 жылдан ерте қауіпті деңгейден төмен түседі;</li>' +
+        '<li><b>НАЗАР АУДАРЫҢЫЗ:</b> 10–30 жыл ішінде түседі;</li>' +
+        '<li><b>ҚАЛЫПТЫ:</b> 30 жыл ішінде түспейді.</li></ul></div>',
+    fields: LK_FIELDS,
+    scenarios: LK_SCENARIOS,
+    simulate: lakeSimulate,
+    analyze: lakeAnalyze,
+    sceneSetup: lakeSceneSetup,
+    sceneDraw: lakeSceneDraw,
+    chart: {
+      yTitle: "Көлем V(t), км³",
+      yTick: function (v) { return fmt(v, Math.abs(v - Math.round(v)) > 1e-9 ? 1 : 0); },
+      yTooltip: function (v) { return fmt(v, 2) + " км³"; },
+      yRange: function (full, approx, p) {
+        var lo = Infinity, hi = -Infinity;
+        full.y.forEach(function (v) { lo = Math.min(lo, v); hi = Math.max(hi, v); });
+        [p.Vcr, p.V0].concat(isFinite(full.Vstar) ? [full.Vstar] : []).forEach(function (v) { lo = Math.min(lo, v); hi = Math.max(hi, v); });
+        var pad = Math.max((hi - lo) * 0.12, 1);
+        return [Math.floor(lo - pad), Math.ceil(hi + pad)];
+      },
+      datasets: [
+        { label: "Көлем V(t)", data: [], borderColor: "#0b4f8a", borderWidth: 3.5, pointRadius: 0, fill: false, order: 1 },
+        { label: "Бірінші жуықтау (ε¹)", data: [], borderColor: "#1aa6a6", borderWidth: 2, borderDash: [7, 5], pointRadius: 0, fill: false, order: 2 },
+        { label: "Тепе-теңдік V*", data: [], borderColor: "#f26b4f", borderWidth: 1.8, borderDash: [5, 5], pointRadius: 0, fill: false, order: 3 },
+        { label: "Қауіпті деңгей", data: [], borderColor: "#c0392b", borderWidth: 1.8, borderDash: [2, 4], pointRadius: 0, fill: false, order: 4 },
+        { label: "Қауіпті деңгейге жету", data: [], showLine: false, pointRadius: 8, pointHoverRadius: 10, pointBackgroundColor: "#ffffff", pointBorderColor: "#c0392b", pointBorderWidth: 3, borderColor: "#c0392b", backgroundColor: "#ffffff", order: 0 }
+      ],
+      fill: function (ds, full, approx, p, r) {
+        var xy = function (sim) { return sim.t.map(function (t, i) { return { x: t, y: sim.y[i] }; }); };
+        ds[0].data = xy(full);
+        ds[1].data = xy(approx);
+        ds[2].data = isFinite(full.Vstar) ? [{ x: 0, y: full.Vstar }, { x: LK_T, y: full.Vstar }] : [];
+        ds[3].data = [{ x: 0, y: p.Vcr }, { x: LK_T, y: p.Vcr }];
+        ds[4].data = r.t1 !== null ? [{ x: r.t1, y: p.Vcr }] : [];
+      }
+    }
+  });
+
+  /* =========================================================
+     5. Беттер арасында ауысу (#water, #lake, #pollution, #epidemic)
+     ========================================================= */
+  var PAGES = { lake: lakePage, pollution: polPage, epidemic: epiPage };
   var TITLES = {
     water: "Epsilon — Су балансы",
+    lake: "Epsilon — Көл көлемі",
     pollution: "Epsilon — Ластағыштардың таралуы",
     epidemic: "Epsilon — Эпидемия динамикасы"
   };
+
   function showPage() {
     var id = (location.hash || "#water").slice(1);
     if (!document.getElementById("page-" + id)) id = "water";
@@ -2450,7 +2809,7 @@
   });
   showPage();
 
-  window.EpsilonPages = { pollution: { simulate: polSimulate, analyze: polAnalyze, conc: polConc }, epidemic: { simulate: epiSimulate, analyze: epiAnalyze }, pages: PAGES };
+  window.EpsilonPages = { lake: { simulate: lakeSimulate, analyze: lakeAnalyze }, pollution: { simulate: polSimulate, analyze: polAnalyze, at: polAt }, epidemic: { simulate: epiSimulate, analyze: epiAnalyze }, pages: PAGES };
 })();
 </script>
 </body>
