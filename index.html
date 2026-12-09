@@ -537,6 +537,17 @@
             </g>
             <text id="damLabel" x="0" y="322" text-anchor="middle" font-size="12" font-weight="700" fill="#2f3943" font-family="Gilroy, system-ui, sans-serif">Бөгет</text>
 
+            <!-- Су жобалық сыйымдылықтан асса, бөгеттің үстінен асып төгіледі -->
+            <g id="spill" opacity="0" style="transition: opacity .5s">
+              <path id="spillFlow" d="" fill="#4fb3e8" opacity=".92"/>
+              <path class="spillFoam" d="" fill="none" stroke="rgba(255,255,255,.75)" stroke-linecap="round" stroke-width="2" stroke-dasharray="10 18"/>
+              <path class="spillFoam" d="" fill="none" stroke="rgba(255,255,255,.55)" stroke-linecap="round" stroke-width="1.6" stroke-dasharray="6 22"/>
+              <ellipse id="spillPool" rx="18" ry="5" fill="rgba(255,255,255,.75)"/>
+              <g id="spillSplash" fill="rgba(255,255,255,.85)">
+                <circle r="3"/><circle r="2.4"/><circle r="3.2"/><circle r="2"/><circle r="2.6"/>
+              </g>
+            </g>
+
             <!-- current volume badge -->
             <g id="badge">
               <g id="badgeInner">
@@ -997,7 +1008,8 @@
     state.p = p;
 
     var maxV = Math.max.apply(null, state.full.V.concat(state.zero.V));
-    state.scaleMax = Math.max(p.Vmax, p.Vmin, maxV, 10) * 1.15;
+    // Жобалық сыйымдылық = бөгеттің жиегі: одан асқан су бөгеттің үстінен төгіледі
+    state.scaleMax = p.Vmax >= p.Vmin && p.Vmax > 0 ? p.Vmax : Math.max(p.Vmax, p.Vmin, maxV, 10) * 1.15;
 
     renderRisk();
     renderChart();
@@ -1216,6 +1228,56 @@
 
   function yOf(V, scale) { return Y_BOTTOM - (V / scale) * (Y_BOTTOM - Y_TOP); }
 
+  /* Су жобалық сыйымдылықтан (бөгеттің жиегінен) асса — бөгеттің үстінен асып, төмен ағып төгіледі */
+  var spill = document.getElementById("spill");
+  var spillFlow = document.getElementById("spillFlow");
+  var spillFoam = document.querySelectorAll("#spill .spillFoam");
+  var spillPool = document.getElementById("spillPool");
+  var spillDrops = document.querySelectorAll("#spillSplash circle");
+  var spillOn = false;
+  function drawSpill(V, p) {
+    var over = p.Vmax >= p.Vmin && p.Vmax > 0 ? (V - p.Vmax) / p.Vmax : -1;
+    var on = over > 0.0005;
+    if (on !== spillOn) { spillOn = on; spill.setAttribute("opacity", on ? 1 : 0); }
+    if (!on) return;   // ағын біртіндеп сөнеді (opacity transition)
+    var ex = Math.min(1, Math.max(over, 0) / 0.06);       // ағынның қалыңдығы: артық су көбейген сайын қалыңдайды
+    var w = 5 + 8 * ex;                                     // жиектегі ағын қалыңдығы
+    var x0 = sceneDamX;
+    // Бөгеттің төменгі беті: (x0+40, 34) → (x0+80, 354). Ағын беттен ажырап, төмен қарай кеңейіп құлайды.
+    var face = function (y) { return x0 + 40 + 40 * (y - 34) / 320; };
+    var outer = function (y) { var f = (y - 34) / 316; return face(y) + w + Math.sqrt(f) * (10 + 18 * ex); };
+    var ys = [];
+    for (var y = 34; y < 350; y += 14) ys.push(y);
+    ys.push(350);
+    var d = "M " + (x0 - 4) + " " + (Y_TOP + 2) +
+            " Q " + (x0 + 4) + " " + (34 - w) + " " + (x0 + 20) + " " + (34 - w) +
+            " L " + (x0 + 36) + " " + (34 - w);
+    ys.forEach(function (yy) { d += " L " + outer(yy).toFixed(1) + " " + yy; });
+    for (var j = ys.length - 1; j >= 0; j--) d += " L " + (face(ys[j]) + 1).toFixed(1) + " " + ys[j];
+    d += " L " + x0 + " 34 Z";
+    spillFlow.setAttribute("d", d);
+    spillFlow.setAttribute("fill", wTop.style.stopColor || "#4fb3e8");
+    // Ағын ішіндегі көбік жолақтары төмен қарай жылжиды
+    [0.35, 0.72].forEach(function (k, n) {
+      var fd = "M " + (x0 + 10) + " " + (34 - w * k);
+      ys.forEach(function (yy) { fd += " L " + (face(yy) + 1 + (outer(yy) - face(yy) - 1) * k).toFixed(1) + " " + yy; });
+      spillFoam[n].setAttribute("d", fd);
+      spillFoam[n].setAttribute("stroke-dashoffset", (-phase * (46 + n * 14)).toFixed(1));
+    });
+    // Төменде көбіктеніп шашыраған су
+    var bx = (face(350) + outer(350)) / 2, by = 350;
+    spillPool.setAttribute("cx", bx.toFixed(1));
+    spillPool.setAttribute("cy", by);
+    spillPool.setAttribute("rx", (16 + 14 * ex + Math.sin(phase * 3) * 2).toFixed(1));
+    for (var i = 0; i < spillDrops.length; i++) {
+      var t = (phase * 0.9 + i / spillDrops.length) % 1;
+      var dir = i % 2 ? 1 : -0.6;
+      spillDrops[i].setAttribute("cx", (bx + dir * (6 + 26 * t) * (0.6 + ex * 0.6)).toFixed(1));
+      spillDrops[i].setAttribute("cy", (by - Math.sin(t * Math.PI) * (12 + 14 * ex)).toFixed(1));
+      spillDrops[i].setAttribute("opacity", (1 - t).toFixed(2));
+    }
+  }
+
   var phase = 0, lastTs = null;
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -1235,8 +1297,10 @@
       state.shownScale += (state.scaleMax - state.shownScale) * k;
       state.shownV += (state.targetV - state.shownV) * (playing ? Math.min(1, k * 3) : k);
 
-      var level = yOf(state.shownV, state.shownScale);
+      // Су бөгеттің жиегінен жоғары көтерілмейді: артығы бөгеттің үстінен төгіледі
+      var level = Math.max(yOf(state.shownV, state.shownScale), Y_TOP);
       if (!reduceMotion) phase += dt * 1.6;
+      drawSpill(state.shownV, state.p);
       var amp = state.shownV > 0.01 ? 3 : 0;
 
       var d1 = "M 0 " + (level + Math.sin(phase) * amp).toFixed(2);
@@ -1258,7 +1322,9 @@
       // Белгі бөгеттен сәл алшақ, судың бетінен сәл жоғары тұрады (сол жақтағы шек жазуларымен қабаттаспайды)
       var bw = Number(document.getElementById("badgeRect").getAttribute("width")) * badgeK;
       var bh = 44 * badgeK;
-      var by = Math.min(Math.max(level - bh - 10, 4), SCENE_H - bh - 4);
+      // Үстінде орын жетпесе (су жиекке жеткенде), белгі су бетінің астына түседі — жоғарғы шек жазуымен қабаттаспайды
+      var by = level - bh - 10 >= 4 ? level - bh - 10 : level + 14;
+      by = Math.min(by, SCENE_H - bh - 4);
       var bx = Math.round(sceneDamX - 70 - bw);
       badge.setAttribute("transform", "translate(" + bx + "," + by.toFixed(2) + ")");
 
